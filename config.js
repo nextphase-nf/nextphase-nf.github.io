@@ -41,7 +41,7 @@ window.NF = {
       { name: "ديالو", pairs: [
         { ang: "أمامي", before: "/assets/r-dialo-front-before.webp", after: "/assets/r-dialo-front-after.webp" },
         { ang: "جانبي", before: "/assets/r-dialo-side-before.webp", after: "/assets/r-dialo-side-after.webp" },
-        { ang: "خلفي", before: "/assets/r-dialo-back-before.webp", after: "/assets/r-dialo-back-after.webp" }
+        { ang: "خلفي", before: "/assets/r-dialo-back-after.webp", after: "/assets/r-dialo-back-before.webp" }
       ]},
       { name: "علي الدسوقي", pairs: [
         { ang: "خلفي", before: "/assets/r-ali-back-before.webp", after: "/assets/r-ali-back-after.webp" },
