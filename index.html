@@ -39,6 +39,7 @@
       <a href="#results" data-en="Results">النتايج</a>
       <a href="#reviews" data-en="Reviews">قالوا عنا</a>
       <a href="#packages" data-en="Programs">البرامج</a>
+      <a href="#calculator" data-en="Calculator">الحاسبة</a>
       <a href="#payment" data-en="Payment">الدفع</a>
       <a href="#faq" data-en="FAQ">الأسئلة</a>
     </nav>
@@ -329,6 +330,63 @@
   </div>
 </section>
 
+<!-- ===== CALORIE CALCULATOR ===== -->
+<section id="calculator" class="sec alt calc-sec">
+  <div class="wrap">
+    <h2><span data-en="Calorie">حاسبة</span> <em data-en="calculator">السعرات</em></h2>
+    <p class="sub" data-en="Two tools: the calories in your food, and the calories your body needs each day.">أداتين: سعرات الأكل اللي بتاكله، واحتياج جسمك في اليوم.</p>
+
+    <div class="calc-tabs" role="tablist">
+      <button class="calc-tab on" id="tab-food" type="button" role="tab" aria-selected="true" aria-controls="panel-food" data-en="Food calculator">حاسبة الأكل</button>
+      <button class="calc-tab" id="tab-need" type="button" role="tab" aria-selected="false" aria-controls="panel-need" data-en="Daily needs">احتياجك اليومي</button>
+    </div>
+
+    <div class="calc-box">
+      <div class="calc-panel" id="panel-food" role="tabpanel" aria-labelledby="tab-food">
+        <div class="calc-fields">
+          <label class="calc-f"><span data-en="Pick a food">اختار الأكل</span><select id="food-pick"></select></label>
+          <label class="calc-f"><span data-en="Weight (grams)">الوزن بالجرام</span><input id="food-qty" type="number" inputmode="numeric" min="1" max="3000" step="10" value="100"></label>
+        </div>
+        <p class="calc-hint" id="food-hint"></p>
+        <div class="calc-out"><b id="food-kcal">—</b><span data-en="kcal">سعرة</span></div>
+        <p class="calc-note" data-en="Reference values per 100 g. Cooking method and portion size change the number.">قيم مرجعية لكل 100 جرام. طريقة الطهي وحجم الحصة بيغيّروا الرقم.</p>
+      </div>
+
+      <div class="calc-panel" id="panel-need" role="tabpanel" aria-labelledby="tab-need" hidden>
+        <div class="calc-fields">
+          <label class="calc-f"><span data-en="Weight (kg)">الوزن (كجم)</span><input id="n-w" type="number" inputmode="decimal" min="30" max="250" step="0.5" placeholder="80"></label>
+          <label class="calc-f"><span data-en="Height (cm)">الطول (سم)</span><input id="n-h" type="number" inputmode="numeric" min="120" max="220" step="1" placeholder="175"></label>
+          <label class="calc-f"><span data-en="Age">العمر (سنة)</span><input id="n-a" type="number" inputmode="numeric" min="14" max="90" step="1" placeholder="25"></label>
+          <label class="calc-f"><span data-en="Sex">النوع</span>
+            <select id="n-sex"><option value="m" data-en="Male">ذكر</option><option value="f" data-en="Female">أنثى</option></select></label>
+          <label class="calc-f"><span data-en="Activity">النشاط</span>
+            <select id="n-act">
+              <option value="1.2" data-en="Sedentary — desk work, little movement">قليل الحركة — شغل مكتبي</option>
+              <option value="1.375" data-en="Light — training 1-3 days a week">خفيف — تمرين 1-3 أيام</option>
+              <option value="1.55" selected data-en="Moderate — training 3-5 days a week">متوسط — تمرين 3-5 أيام</option>
+              <option value="1.725" data-en="High — training 6-7 days a week">عالي — تمرين 6-7 أيام</option>
+              <option value="1.9" data-en="Very high — physical job or two sessions a day">عالي جدًا — شغل بدني أو تمرين مرتين في اليوم</option>
+            </select></label>
+          <label class="calc-f"><span data-en="Goal">الهدف</span>
+            <select id="n-goal">
+              <option value="lose" data-en="Lose weight">تخسيس</option>
+              <option value="keep" selected data-en="Stay the same">ثبات</option>
+              <option value="gain" data-en="Gain weight">زيادة</option>
+            </select></label>
+        </div>
+        <button class="btn full calc-go" id="n-go" type="button" data-en="Calculate">احسب</button>
+        <div class="calc-res" id="n-res" hidden>
+          <div class="calc-card"><span data-en="Maintenance">سعرات الثبات</span><b id="n-keep">—</b></div>
+          <div class="calc-card go"><span id="n-goal-label" data-en="Your target">هدفك</span><b id="n-target">—</b></div>
+        </div>
+        <p class="calc-msg" id="n-msg" role="status"></p>
+        <p class="calc-note" data-en="Mifflin-St Jeor equation with the standard activity factors. This is an estimate, not a prescription — the coach adjusts it with you.">معادلة Mifflin-St Jeor مع معاملات النشاط المعروفة. ده تقدير مش وصفة — الكوتش بيظبطه معاك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <!-- ===== HOW IT WORKS ===== -->
 <section id="how" class="sec alt">
   <div class="wrap">
@@ -536,6 +594,7 @@
         <a href="#features" data-en="Features">المميزات</a>
         <a href="#results" data-en="Results">النتايج</a>
         <a href="#packages" data-en="Programs">البرامج</a>
+        <a href="#calculator" data-en="Calculator">الحاسبة</a>
         <a href="#shop" data-en="Shop">الستور</a>
         <a href="#faq" data-en="FAQ">الأسئلة</a>
       </nav>
@@ -666,6 +725,7 @@
 </div>
 
 <script src="/config.js?v=31"></script>
+<script src="/calc.js?v=1"></script>
 <script src="/app.js?v=31"></script>
 </body>
 </html>

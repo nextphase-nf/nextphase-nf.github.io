@@ -1,0 +1,639 @@
+{
+ "note_ar": "القيم لكل 100 جرام، متوسطات مرجعية.",
+ "groups": [
+  {
+   "ar": "خبز ونشويات",
+   "items": [
+    {
+     "ar": "خبز بلدي",
+     "en": "Baladi bread",
+     "kcal": 270,
+     "piece": 90
+    },
+    {
+     "ar": "خبز فينو",
+     "en": "Fino bread",
+     "kcal": 275,
+     "piece": 60
+    },
+    {
+     "ar": "خبز توست أبيض",
+     "en": "White toast",
+     "kcal": 265,
+     "piece": 28
+    },
+    {
+     "ar": "خبز توست أسمر",
+     "en": "Brown toast",
+     "kcal": 250,
+     "piece": 28
+    },
+    {
+     "ar": "رز أبيض مطبوخ",
+     "en": "Cooked white rice",
+     "kcal": 130
+    },
+    {
+     "ar": "رز بني مطبوخ",
+     "en": "Cooked brown rice",
+     "kcal": 123
+    },
+    {
+     "ar": "مكرونة مسلوقة",
+     "en": "Boiled pasta",
+     "kcal": 158
+    },
+    {
+     "ar": "مكرونة بالبشاميل",
+     "en": "Bechamel pasta",
+     "kcal": 200
+    },
+    {
+     "ar": "بطاطس مسلوقة",
+     "en": "Boiled potato",
+     "kcal": 87,
+     "piece": 150
+    },
+    {
+     "ar": "بطاطس مقلية",
+     "en": "Fried potato",
+     "kcal": 312
+    },
+    {
+     "ar": "بطاطا مشوية",
+     "en": "Baked sweet potato",
+     "kcal": 90,
+     "piece": 180
+    },
+    {
+     "ar": "شوفان جاف",
+     "en": "Dry oats",
+     "kcal": 389
+    },
+    {
+     "ar": "كورن فليكس",
+     "en": "Corn flakes",
+     "kcal": 357
+    },
+    {
+     "ar": "فطير مشلتت",
+     "en": "Feteer meshaltet",
+     "kcal": 330
+    }
+   ]
+  },
+  {
+   "ar": "بقوليات",
+   "items": [
+    {
+     "ar": "فول مدمس",
+     "en": "Fava beans (foul)",
+     "kcal": 110
+    },
+    {
+     "ar": "طعمية",
+     "en": "Ta'meya (falafel)",
+     "kcal": 330,
+     "piece": 20
+    },
+    {
+     "ar": "عدس مسلوق",
+     "en": "Boiled lentils",
+     "kcal": 116
+    },
+    {
+     "ar": "لوبيا مطبوخة",
+     "en": "Cooked black-eyed peas",
+     "kcal": 130
+    },
+    {
+     "ar": "فاصوليا بيضاء",
+     "en": "Cooked white beans",
+     "kcal": 127
+    },
+    {
+     "ar": "حمص مسلوق",
+     "en": "Boiled chickpeas",
+     "kcal": 164
+    },
+    {
+     "ar": "ترمس",
+     "en": "Lupin beans",
+     "kcal": 119
+    },
+    {
+     "ar": "بسلة",
+     "en": "Green peas",
+     "kcal": 81
+    }
+   ]
+  },
+  {
+   "ar": "بروتين",
+   "items": [
+    {
+     "ar": "صدور فراخ مشوية",
+     "en": "Grilled chicken breast",
+     "kcal": 165
+    },
+    {
+     "ar": "وراك فراخ مشوية",
+     "en": "Grilled chicken thigh",
+     "kcal": 209
+    },
+    {
+     "ar": "لحمة مفرومة مطبوخة",
+     "en": "Cooked minced beef",
+     "kcal": 250
+    },
+    {
+     "ar": "ستيك بقري",
+     "en": "Beef steak",
+     "kcal": 271
+    },
+    {
+     "ar": "كبدة مشوية",
+     "en": "Grilled liver",
+     "kcal": 191
+    },
+    {
+     "ar": "سمك بلطي مشوي",
+     "en": "Grilled tilapia",
+     "kcal": 128
+    },
+    {
+     "ar": "سمك بوري",
+     "en": "Mullet fish",
+     "kcal": 145
+    },
+    {
+     "ar": "تونة في ماء",
+     "en": "Tuna in water",
+     "kcal": 116
+    },
+    {
+     "ar": "تونة في زيت",
+     "en": "Tuna in oil",
+     "kcal": 198
+    },
+    {
+     "ar": "بيض مسلوق",
+     "en": "Boiled egg",
+     "kcal": 155,
+     "piece": 50
+    },
+    {
+     "ar": "بياض بيض",
+     "en": "Egg white",
+     "kcal": 52,
+     "piece": 33
+    },
+    {
+     "ar": "جمبري",
+     "en": "Shrimp",
+     "kcal": 99
+    },
+    {
+     "ar": "سجق",
+     "en": "Beef sausage",
+     "kcal": 300
+    },
+    {
+     "ar": "برجر لحم",
+     "en": "Beef burger patty",
+     "kcal": 250
+    },
+    {
+     "ar": "شاورما فراخ",
+     "en": "Chicken shawarma",
+     "kcal": 220
+    },
+    {
+     "ar": "حواوشي",
+     "en": "Hawawshi",
+     "kcal": 290,
+     "piece": 150
+    }
+   ]
+  },
+  {
+   "ar": "ألبان وأجبان",
+   "items": [
+    {
+     "ar": "لبن كامل الدسم",
+     "en": "Full-fat milk",
+     "kcal": 61
+    },
+    {
+     "ar": "لبن خالي الدسم",
+     "en": "Skimmed milk",
+     "kcal": 34
+    },
+    {
+     "ar": "زبادي",
+     "en": "Yoghurt",
+     "kcal": 61,
+     "piece": 170
+    },
+    {
+     "ar": "زبادي يوناني",
+     "en": "Greek yoghurt",
+     "kcal": 97,
+     "piece": 170
+    },
+    {
+     "ar": "جبنة قريش",
+     "en": "Cottage cheese",
+     "kcal": 98
+    },
+    {
+     "ar": "جبنة بيضاء",
+     "en": "White cheese",
+     "kcal": 330
+    },
+    {
+     "ar": "جبنة رومي",
+     "en": "Roumy cheese",
+     "kcal": 390
+    },
+    {
+     "ar": "جبنة شيدر",
+     "en": "Cheddar cheese",
+     "kcal": 402
+    },
+    {
+     "ar": "لبنة",
+     "en": "Labneh",
+     "kcal": 150
+    },
+    {
+     "ar": "قشطة",
+     "en": "Cream",
+     "kcal": 340
+    },
+    {
+     "ar": "زبدة",
+     "en": "Butter",
+     "kcal": 717
+    }
+   ]
+  },
+  {
+   "ar": "خضار",
+   "items": [
+    {
+     "ar": "طماطم",
+     "en": "Tomato",
+     "kcal": 18,
+     "piece": 120
+    },
+    {
+     "ar": "خيار",
+     "en": "Cucumber",
+     "kcal": 15,
+     "piece": 100
+    },
+    {
+     "ar": "خس",
+     "en": "Lettuce",
+     "kcal": 15
+    },
+    {
+     "ar": "جزر",
+     "en": "Carrot",
+     "kcal": 41,
+     "piece": 60
+    },
+    {
+     "ar": "بصل",
+     "en": "Onion",
+     "kcal": 40,
+     "piece": 110
+    },
+    {
+     "ar": "بامية مطبوخة",
+     "en": "Cooked okra",
+     "kcal": 33
+    },
+    {
+     "ar": "كوسة مطبوخة",
+     "en": "Cooked zucchini",
+     "kcal": 17
+    },
+    {
+     "ar": "باذنجان",
+     "en": "Aubergine",
+     "kcal": 25
+    },
+    {
+     "ar": "فلفل أخضر",
+     "en": "Green pepper",
+     "kcal": 20
+    },
+    {
+     "ar": "سبانخ",
+     "en": "Spinach",
+     "kcal": 23
+    },
+    {
+     "ar": "ملوخية مطبوخة",
+     "en": "Cooked molokhia",
+     "kcal": 60
+    },
+    {
+     "ar": "سلطة خضراء",
+     "en": "Green salad",
+     "kcal": 30
+    },
+    {
+     "ar": "مخلل",
+     "en": "Pickles",
+     "kcal": 20
+    }
+   ]
+  },
+  {
+   "ar": "فواكه",
+   "items": [
+    {
+     "ar": "تفاح",
+     "en": "Apple",
+     "kcal": 52,
+     "piece": 180
+    },
+    {
+     "ar": "موز",
+     "en": "Banana",
+     "kcal": 89,
+     "piece": 120
+    },
+    {
+     "ar": "برتقال",
+     "en": "Orange",
+     "kcal": 47,
+     "piece": 140
+    },
+    {
+     "ar": "مانجو",
+     "en": "Mango",
+     "kcal": 60,
+     "piece": 200
+    },
+    {
+     "ar": "بطيخ",
+     "en": "Watermelon",
+     "kcal": 30
+    },
+    {
+     "ar": "عنب",
+     "en": "Grapes",
+     "kcal": 69
+    },
+    {
+     "ar": "فراولة",
+     "en": "Strawberry",
+     "kcal": 32
+    },
+    {
+     "ar": "تمر",
+     "en": "Dates",
+     "kcal": 282,
+     "piece": 8
+    },
+    {
+     "ar": "تين",
+     "en": "Figs",
+     "kcal": 74,
+     "piece": 50
+    },
+    {
+     "ar": "جوافة",
+     "en": "Guava",
+     "kcal": 68,
+     "piece": 100
+    },
+    {
+     "ar": "رمان",
+     "en": "Pomegranate",
+     "kcal": 83
+    },
+    {
+     "ar": "كنتالوب",
+     "en": "Cantaloupe",
+     "kcal": 34
+    }
+   ]
+  },
+  {
+   "ar": "أكل مصري",
+   "items": [
+    {
+     "ar": "كشري",
+     "en": "Koshari",
+     "kcal": 180
+    },
+    {
+     "ar": "محشي ورق عنب",
+     "en": "Stuffed vine leaves",
+     "kcal": 150
+    },
+    {
+     "ar": "محشي كرنب",
+     "en": "Stuffed cabbage",
+     "kcal": 130
+    },
+    {
+     "ar": "رز معمر",
+     "en": "Rice with milk",
+     "kcal": 220
+    },
+    {
+     "ar": "مسقعة",
+     "en": "Moussaka",
+     "kcal": 150
+    },
+    {
+     "ar": "شكشوكة",
+     "en": "Shakshuka",
+     "kcal": 120
+    },
+    {
+     "ar": "فتة",
+     "en": "Fatta",
+     "kcal": 200
+    },
+    {
+     "ar": "رقاق باللحمة",
+     "en": "Meat rekaka",
+     "kcal": 280
+    },
+    {
+     "ar": "سمك مقلي",
+     "en": "Fried fish",
+     "kcal": 220
+    },
+    {
+     "ar": "كبدة إسكندراني",
+     "en": "Alexandrian liver",
+     "kcal": 210
+    },
+    {
+     "ar": "حمام مشوي",
+     "en": "Roast pigeon",
+     "kcal": 250
+    }
+   ]
+  },
+  {
+   "ar": "مكسرات وحلويات",
+   "items": [
+    {
+     "ar": "لوز",
+     "en": "Almonds",
+     "kcal": 579
+    },
+    {
+     "ar": "كاجو",
+     "en": "Cashews",
+     "kcal": 553
+    },
+    {
+     "ar": "فول سوداني",
+     "en": "Peanuts",
+     "kcal": 567
+    },
+    {
+     "ar": "عين جمل",
+     "en": "Walnuts",
+     "kcal": 654
+    },
+    {
+     "ar": "بندق",
+     "en": "Hazelnuts",
+     "kcal": 628
+    },
+    {
+     "ar": "زبيب",
+     "en": "Raisins",
+     "kcal": 299
+    },
+    {
+     "ar": "عسل",
+     "en": "Honey",
+     "kcal": 304
+    },
+    {
+     "ar": "سكر",
+     "en": "Sugar",
+     "kcal": 400,
+     "piece": 5
+    },
+    {
+     "ar": "شوكولاتة",
+     "en": "Chocolate",
+     "kcal": 546
+    },
+    {
+     "ar": "بسكويت",
+     "en": "Biscuits",
+     "kcal": 480
+    },
+    {
+     "ar": "كنافة",
+     "en": "Konafa",
+     "kcal": 350
+    },
+    {
+     "ar": "بسبوسة",
+     "en": "Basbousa",
+     "kcal": 380
+    },
+    {
+     "ar": "أم علي",
+     "en": "Om Ali",
+     "kcal": 250
+    },
+    {
+     "ar": "آيس كريم",
+     "en": "Ice cream",
+     "kcal": 207
+    }
+   ]
+  },
+  {
+   "ar": "زيوت وإضافات",
+   "items": [
+    {
+     "ar": "زيت زيتون",
+     "en": "Olive oil",
+     "kcal": 884
+    },
+    {
+     "ar": "زيت ذرة",
+     "en": "Corn oil",
+     "kcal": 884
+    },
+    {
+     "ar": "سمنة",
+     "en": "Ghee",
+     "kcal": 900
+    },
+    {
+     "ar": "طحينة",
+     "en": "Tahini",
+     "kcal": 595
+    },
+    {
+     "ar": "مايونيز",
+     "en": "Mayonnaise",
+     "kcal": 680
+    },
+    {
+     "ar": "كاتشب",
+     "en": "Ketchup",
+     "kcal": 112
+    },
+    {
+     "ar": "صلصة طماطم",
+     "en": "Tomato sauce",
+     "kcal": 30
+    }
+   ]
+  },
+  {
+   "ar": "مشروبات",
+   "items": [
+    {
+     "ar": "عصير برتقال",
+     "en": "Orange juice",
+     "kcal": 45
+    },
+    {
+     "ar": "عصير مانجو",
+     "en": "Mango juice",
+     "kcal": 54
+    },
+    {
+     "ar": "بيبسي",
+     "en": "Cola",
+     "kcal": 41
+    },
+    {
+     "ar": "شاي بدون سكر",
+     "en": "Tea, no sugar",
+     "kcal": 1
+    },
+    {
+     "ar": "قهوة سادة",
+     "en": "Black coffee",
+     "kcal": 2
+    },
+    {
+     "ar": "مياه",
+     "en": "Water",
+     "kcal": 0
+    }
+   ]
+  }
+ ]
+}
