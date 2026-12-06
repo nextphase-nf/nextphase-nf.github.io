@@ -98,13 +98,25 @@
       btn.textContent = en ? 'Sending…' : 'بتبعت…';
       say('');
 
-      var body = new URLSearchParams(new FormData(form)).toString();
-      fetch('/', {
+      var payload = {
+        name: name,
+        whatsapp: wa,
+        program: form.elements['program'].value,
+        goal: goal,
+        message: form.elements['message'].value,
+        _subject: 'استفسار جديد من موقع نيكست فيز',
+        _template: 'table',
+        _captcha: 'false',
+        _honey: form.elements['bot-field'] ? form.elements['bot-field'].value : ''
+      };
+      fetch('https://formsubmit.co/ajax/adelnaroto@gmail.com', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
       }).then(function (r) {
         if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function (j) {
         form.reset();
         say(en
           ? 'Your request is in. We will message you on WhatsApp as soon as we can.'
