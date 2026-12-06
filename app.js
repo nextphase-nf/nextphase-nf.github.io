@@ -51,8 +51,9 @@
   function startAnalytics() {
     if (!(AN.ga || AN.clarity || AN.metaPixel || AN.tiktokPixel)) return;
     var go = function () { try { initAnalytics(); } catch (e) {} };
-    if (document.readyState === 'complete') { (window.requestIdleCallback || setTimeout)(go, 200); }
-    else window.addEventListener('load', function () { (window.requestIdleCallback || setTimeout)(go, 200); });
+    var later = function () { setTimeout(go, 300); };
+    if (document.readyState === 'complete') later();
+    else window.addEventListener('load', later);
   }
 
   /* ---------------- language ---------------- */
