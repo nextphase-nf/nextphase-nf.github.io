@@ -579,6 +579,42 @@
     var tl = $('#open-terms');
     if (tl) tl.addEventListener('click', function () { openPolicy(null); });
 
+
+    // hero 90-day challenge → the 3-month (Platinum) package
+    var challengeTimer = null;
+    function showChallengeNote() {
+      var t = $('#challenge-note');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'challenge-note';
+        t.className = 'challenge-note';
+        t.setAttribute('role', 'status');
+        document.body.appendChild(t);
+      }
+      t.innerHTML = lang === 'en'
+        ? 'The 3-month plan is <b>the 90-day challenge</b> — the Platinum card below.'
+        : 'باقة الـ3 شهور هي <b>تحدي الـ90 يوم</b> — كارت Platinum اللي تحت.';
+      t.classList.add('on');
+    }
+    $$('[data-challenge]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var card = $('.tier-card.rank-platinum');
+        if (!card) return;
+        e.preventDefault();
+        $$('.tier-card.challenge-hit').forEach(function (c) { c.classList.remove('challenge-hit'); });
+        card.classList.add('challenge-hit');
+        try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { card.scrollIntoView(); }
+        showChallengeNote();
+        track('challenge_click', { link_location: 'hero' });
+        if (challengeTimer) clearTimeout(challengeTimer);
+        challengeTimer = setTimeout(function () {
+          card.classList.remove('challenge-hit');
+          var t = $('#challenge-note');
+          if (t) t.classList.remove('on');
+        }, 7000);
+      });
+    });
+
     // close handlers
     $$('[data-close]').forEach(function (b) {
       b.addEventListener('click', function () { closeModal(b.closest('.modal')); });

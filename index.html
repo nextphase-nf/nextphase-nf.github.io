@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=26">
-<link rel="stylesheet" href="/components.css?v=26">
+<link rel="stylesheet" href="/style.css?v=27">
+<link rel="stylesheet" href="/components.css?v=27">
 </head>
 <body>
 
@@ -71,7 +71,7 @@
     </div>
     <ul class="stats">
       <li><b class="cnt" data-count="100" data-suffix="%">100%</b><span data-en="Online">أونلاين</span></li>
-      <li><b class="cnt" data-count="90">90</b><span data-en="Day challenge">يوم تحدي</span></li>
+      <li><a class="stat-challenge" href="#packages" data-challenge aria-label="تحدي الـ90 يوم — باقة الثلاث شهور"><b class="cnt" data-count="90">90</b><span data-en="Day challenge">يوم تحدي</span><em class="sc-go" data-en="See the 3-month plan">شوف باقة الـ3 شهور</em></a></li>
       <li class="opt-stat" hidden><b class="cnt" data-count="0" data-key="clients">0</b><span data-en="Clients coached">متدرب معانا</span></li>
       <li class="opt-stat" hidden><b class="cnt" data-count="0" data-key="years">0</b><span data-en="Years experience">سنين خبرة</span></li>
     </ul>
@@ -290,6 +290,26 @@
           <div class="orn o-br" aria-hidden="true"></div>
           <div class="orn o-bl" aria-hidden="true"></div>
         </article>
+        <article class="tier-card rank-free">
+          <div class="frame" aria-hidden="true"><i></i></div>
+          <div class="tier-in">
+            <div class="shot"></div>
+            <div class="tier-body">
+              <h3 class="tier-name tier-name-ar" data-en="Free consultation">الاستشارة المجانية</h3>
+              <p class="tier-dur" data-en="NO COMMITMENT">من غير التزام</p>
+              <p class="tier-price tier-price-free"><span data-en="Free">مجانًا</span></p>
+              <p class="tier-note" data-en="Not sure which rank to start from? Book a free consultation first and we will tell you where to start.">مش عارف تبدأ من أنهي رتبة؟ احجز استشارة مجانية الأول، ونقولك تبدأ إزاي.</p>
+              <button class="btn full" type="button" data-consult data-en="Book free">احجز مجانًا</button>
+            </div>
+          </div>
+          <div class="crest" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.9 8.9 0 0 1-4-.9L3 21l1.9-5.2a8.3 8.3 0 0 1-.9-3.9A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></span></div>
+          <div class="wing w-l" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="wing w-r" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="orn o-tr" aria-hidden="true"></div>
+          <div class="orn o-tl" aria-hidden="true"></div>
+          <div class="orn o-br" aria-hidden="true"></div>
+          <div class="orn o-bl" aria-hidden="true"></div>
+        </article>
     </div>
 
     <ul class="pkg-inc">
@@ -301,14 +321,6 @@
     <div class="payline">
       <span class="pl-k" data-en="PAYMENT">الدفع</span>
       <span data-en="InstaPay or Vodafone Cash, then send the screenshot on WhatsApp.">إنستاباي أو فودافون كاش، وبعدها ابعت الاسكرين شوت على واتساب.</span>
-    </div>
-
-    <div class="pkg-free">
-      <div>
-        <b data-en="Not sure which rank?">مش عارف تبدأ من أنهي رتبة؟</b>
-        <span data-en="Book a free consultation first and we will tell you where to start.">احجز استشارة مجانية الأول، ونقولك تبدأ إزاي.</span>
-      </div>
-      <a class="btn o" href="#apply" data-consult data-en="Book free">احجز مجانًا</a>
     </div>
 
     <p class="outside"><span data-en="Outside Egypt? Message us and we will send you the bank / transfer details.">بره مصر؟ كلمنا وهنبعتلك بيانات التحويل المناسبة لبلدك.</span>
@@ -653,7 +665,7 @@
   <img id="lightbox-img" alt="">
 </div>
 
-<script src="/config.js?v=26"></script>
-<script src="/app.js?v=26"></script>
+<script src="/config.js?v=27"></script>
+<script src="/app.js?v=27"></script>
 </body>
 </html>

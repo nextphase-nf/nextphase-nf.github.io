@@ -226,7 +226,7 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
 }
 
 /* packages — five rank cards, ornate metal frames drawn in-house */
-.tiers{grid-template-columns:repeat(5,1fr);gap:24px;align-items:stretch}
+.tiers{grid-template-columns:repeat(6,1fr);gap:22px;align-items:stretch}
 .tier-card{position:relative;padding:12px;background:none;border-radius:0;box-shadow:none;
   filter:drop-shadow(0 26px 46px rgba(0,0,0,.72));transition:transform .25s,filter .25s}
 .tier-card:hover{transform:translateY(-5px);filter:drop-shadow(0 32px 54px rgba(0,0,0,.82))}
@@ -333,7 +333,29 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
 .pkg-free b{display:block;font-size:1.02rem}
 .pkg-free span{color:var(--muted);font-size:14.5px}
 
-@media (max-width:1080px){.tiers{grid-template-columns:repeat(3,1fr)}}
+/* free consultation card */
+.rank-free{--metal:linear-gradient(150deg,#0d3b2a 0%,#7ce9b8 13%,#1c7a52 29%,#c2f7de 45%,#146345 61%,#57d69b 77%,#186b4a 91%,#a6f0cc 100%)}
+.rank-free .crest span{color:#8df0c1}
+.rank-free .crest span svg{display:block;width:21px;height:21px}
+.tier-name-ar{font-size:1.02rem;letter-spacing:0}
+.tier-price-free span{color:var(--green-2);font-size:1.45rem;font-weight:900}
+.tier-note{margin:0 0 12px;color:#9aa2ab;font-size:11.5px;line-height:1.6}
+
+/* hero 90-day challenge button */
+.stat-challenge{display:inline-flex;flex-direction:column;align-items:flex-start;padding:10px 16px;border:1px solid rgba(34,160,107,.4);border-radius:12px;background:rgba(34,160,107,.07);color:inherit;text-decoration:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.stat-challenge:hover{border-color:rgba(34,160,107,.85);background:rgba(34,160,107,.14);box-shadow:0 0 26px rgba(34,160,107,.28)}
+.stat-challenge .sc-go{font-style:normal;font-size:10.5px;letter-spacing:.05em;font-weight:700;color:var(--green-2);margin-top:6px}
+
+/* platinum highlight when the hero 90-day button is used */
+@keyframes challengePulse{0%,100%{filter:drop-shadow(0 0 14px rgba(34,160,107,.35))}50%{filter:drop-shadow(0 0 42px rgba(34,160,107,.8))}}
+.tier-card.challenge-hit{animation:challengePulse 1.5s ease-in-out 4}
+.tier-card.challenge-hit .frame::after{background:#0a1b14}
+.tier-card.challenge-hit .tier-tag{background:rgba(34,160,107,.24);border-color:rgba(34,160,107,.8);color:#d9fbe9}
+.challenge-note{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:80;max-width:min(92vw,520px);padding:13px 20px;border-radius:14px;border:1px solid rgba(34,160,107,.55);background:rgba(8,20,15,.96);color:#e7f5ee;font-size:14.5px;line-height:1.5;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.challenge-note b{color:#8df0c1}
+.challenge-note.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1199px){.tiers{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){
   .tiers{grid-template-columns:repeat(2,1fr);gap:44px 18px;margin-top:26px}
   .tier-card{padding:8px}
@@ -361,10 +383,12 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
   .tier-card.pop .tier-body{padding-top:38px}
   .tier-price{font-size:1.65rem;margin:12px 0 14px}
   .tier-card .btn{font-size:13px;padding:11px 6px}
-  .tier-card:last-child{grid-column:1/-1}
   .tier-card.pop{margin-top:10px}
   .tier-card.pop .crest{width:72px;height:80px;top:-29px}
   .tier-card.pop .crest span{font-size:22px}
+  .stat-challenge{padding:8px 12px;border-radius:10px}
+  .stat-challenge .sc-go{font-size:9.5px}
+  .challenge-note{bottom:14px;font-size:13.5px;padding:11px 16px}
   .pkg-free{flex-direction:column;align-items:stretch;text-align:center}
   .pkg-free .btn{width:100%}
 }
