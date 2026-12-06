@@ -102,7 +102,7 @@
 .foot-pay b{color:var(--green-2);font-weight:800}
 .foot-wa{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;padding:11px 15px;font-weight:800;font-size:14px;color:#e4e4e8;transition:border-color .2s}
 .foot-wa:hover{border-color:var(--green)}
-.foot-wa svg{width:18px;height:18px;color:var(--green-2)}
+.foot-wa svg{width:16px;height:16px;color:var(--green-2)}
 .foot-note{color:#6f6f78;font-size:13px;margin:12px 0 0}
 .foot-bottom{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
 .foot-bottom .rights{border:0;padding:0;margin:0;width:auto}
@@ -114,13 +114,13 @@
 /* ---------- floating whatsapp ---------- */
 .wa-fab{position:fixed;inset-inline-end:18px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;background:#25d366;color:#04170f;display:grid;place-items:center;box-shadow:0 14px 34px -12px rgba(37,211,102,.75);transition:transform .18s}
 .wa-fab:hover{transform:scale(1.06)}
-.wa-fab svg{width:28px;height:28px}
+.wa-fab svg{width:26px;height:26px}
 @media (max-width:780px){.wa-fab{width:52px;height:52px;inset-inline-end:14px;bottom:14px}}
 
 /* ---------- whatsapp buttons ---------- */
 .btn.wa{background:#25d366;border-color:#25d366;color:#04170f}
 .btn.wa:hover{background:#3ee27c;border-color:#3ee27c;box-shadow:0 10px 30px -12px rgba(37,211,102,.6)}
-.btn.sm svg{width:17px;height:17px}
+.btn.sm svg{width:15px;height:15px}
 .apply-links{display:flex;gap:12px;flex-wrap:wrap}
 
 /* ---------- modals ---------- */
