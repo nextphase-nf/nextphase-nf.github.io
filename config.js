@@ -11,7 +11,6 @@ window.NF = {
     instapay: "",                     // لينك إنستاباي أو اليوزرنيم
     vodafone: "",                     // رقم فودافون كاش
     telda: "",                        // يوزرنيم Telda
-    fawry: "",                        // كود فوري (اختياري)
     taptap: { number: "", name: "" }  // بره مصر: Tap Tap Send + الاسم القانوني
   },
 
