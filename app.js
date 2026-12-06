@@ -231,13 +231,26 @@
 
   /* ---------------- leads ---------------- */
   function postLead(data) {
-    var url = CFG.formEndpoint;
-    if (!url) return Promise.resolve();
-    return fetch(url, {
+    var L = CFG.lead || {};
+    if (!L.formUrl || !L.entries) return Promise.resolve(true);
+    var e = L.entries;
+    var details = [];
+    if (data.price) details.push('السعر: ' + data.price);
+    if (data.method) details.push('طريقة الدفع: ' + data.method);
+    if (data.goal) details.push('الهدف: ' + data.goal);
+    if (data.message) details.push('ملاحظات: ' + data.message);
+    var body = new URLSearchParams();
+    body.append(e.type, data.type || '');
+    body.append(e.name, data.name || '');
+    body.append(e.whatsapp, data.whatsapp || '');
+    body.append(e.program, data.program || '');
+    body.append(e.details, details.join(' | '));
+    return fetch(L.formUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data)
-    }).catch(function () { /* never block the visitor on the network */ });
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString()
+    }).then(function () { return true; }).catch(function () { return false; });
   }
 
   function digits(s) { return (s || '').replace(/[^\d]/g, ''); }

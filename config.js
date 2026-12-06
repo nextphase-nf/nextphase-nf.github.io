@@ -42,6 +42,16 @@ window.NF = {
     feedback: []                      // ["/assets/feedback/1.jpg", ...]
   },
 
-  /* ---- Lead capture: FormSubmit (مجاني، من غير حساب) ---- */
-  formEndpoint: "https://formsubmit.co/ajax/e1a7405fbdfca784a0388027642604f9"
+  /* ---- Lead capture: Google Forms → Google Sheet + email (مجاني، على حساب جوجل بتاعه) ---- */
+  lead: {
+    formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfxjN5LqSyYT4LgFa_mivNmWwJ-73NBg-HvWPUbLl-9qmslBQ/formResponse",
+    sheetId: "1hYEK3-seDGO7EBqX-UBNRVW8bLGkWtFLwNvfLJ7GXVY",
+    entries: {
+      type: "entry.1283860940",
+      name: "entry.2104389493",
+      whatsapp: "entry.1962984901",
+      program: "entry.1545639062",
+      details: "entry.1157551262"
+    }
+  }
 };
