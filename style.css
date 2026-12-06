@@ -311,6 +311,19 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
   border-top:1px solid rgba(34,160,107,.72);border-bottom:1px solid rgba(34,160,107,.45);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 
+/* what's inside each package — icon list in the card's image area */
+.tier-card .shot .tier-inc{position:absolute;z-index:3;inset:0;margin:0;padding:44px 13px 12px;list-style:none;
+  display:flex;flex-direction:column;justify-content:center;gap:7px}
+.tier-inc li{display:flex;align-items:center;gap:8px;line-height:1.15}
+.tier-inc svg{width:15px;height:15px;color:var(--green);flex:0 0 auto}
+.tier-inc span{font-size:11.5px;font-weight:700;color:#e3eae7}
+@media (max-width:700px){
+  .tier-card .shot .tier-inc{padding:40px 8px 10px;gap:6px}
+  .tier-inc svg{width:13px;height:13px}
+  .tier-inc li{gap:6px}
+  .tier-inc span{font-size:10.6px;line-height:1.1}
+}
+
 /* rank metals — our own frames, no crests or emblems from any game */
 .rank-silver{--metal:linear-gradient(150deg,#5c6068 0%,#dfe3e8 13%,#868c94 29%,#f2f4f7 45%,#6f757d 61%,#cdd2d8 77%,#7a8088 91%,#c3c8ce 100%)}
 .rank-gold{--metal:linear-gradient(150deg,#7a5c12 0%,#f6dc8c 13%,#b8912b 29%,#fff0b8 45%,#9c7a20 61%,#f3d886 77%,#8f6f1a 91%,#e8c96e 100%)}
