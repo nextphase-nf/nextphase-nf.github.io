@@ -9,6 +9,52 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var lang = 'ar';
 
+  /* ---------------- analytics (loads only what has an ID in config.js) ---------------- */
+  var AN = CFG.analytics || {};
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  var META_MAP = { consult_open: 'ViewContent', consult_submit: 'Lead', form_submit: 'Lead', payment_method_click: 'InitiateCheckout', whatsapp_click: 'Contact' };
+  var TT_MAP = { consult_open: 'ViewContent', consult_submit: 'SubmitForm', form_submit: 'SubmitForm', payment_method_click: 'InitiateCheckout', whatsapp_click: 'Contact' };
+  function track(name, params) {
+    params = params || {};
+    try { if (AN.ga) gtag('event', name, params); } catch (e) {}
+    try { if (AN.metaPixel && window.fbq && META_MAP[name]) window.fbq('track', META_MAP[name], params); } catch (e) {}
+    try { if (AN.tiktokPixel && window.ttq && TT_MAP[name]) window.ttq.track(TT_MAP[name], params); } catch (e) {}
+  }
+  function loadScript(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
+  function initAnalytics() {
+    if (AN.ga) {
+      gtag('js', new Date());
+      gtag('config', AN.ga);
+      loadScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(AN.ga));
+    }
+    if (AN.clarity) {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', AN.clarity);
+    }
+    if (AN.metaPixel) {
+      !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', AN.metaPixel); window.fbq('track', 'PageView');
+    }
+    if (AN.tiktokPixel) {
+      !function (w, d, t) { w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || []; ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie']; ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; }; for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]); ttq.load = function (e) { var n = 'https://analytics.tiktok.com/i18n/pixel/events.js'; ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = n; var o = d.createElement('script'); o.type = 'text/javascript'; o.async = !0; o.src = n + '?sdkid=' + e + '&lib=' + t; var a = d.getElementsByTagName('script')[0]; a.parentNode.insertBefore(o, a); }; ttq.load(AN.tiktokPixel); ttq.page(); }(window, document, 'ttq');
+    }
+    // every WhatsApp link click
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"]');
+      if (a) track('whatsapp_click', { link_location: (a.id || (a.closest('section') || {}).id || 'page') });
+    }, true);
+  }
+  function startAnalytics() {
+    if (!(AN.ga || AN.clarity || AN.metaPixel || AN.tiktokPixel)) return;
+    var go = function () { try { initAnalytics(); } catch (e) {} };
+    if (document.readyState === 'complete') { (window.requestIdleCallback || setTimeout)(go, 200); }
+    else window.addEventListener('load', function () { (window.requestIdleCallback || setTimeout)(go, 200); });
+  }
+
   /* ---------------- language ---------------- */
   function applyLang() {
     doc.lang = lang;
@@ -234,6 +280,8 @@
     var L = CFG.lead || {};
     if (!L.formUrl || !L.entries) return Promise.resolve(true);
     var e = L.entries;
+    var ev = /^استشارة/.test(data.type || '') ? 'consult_submit' : /^طلب دفع/.test(data.type || '') ? 'payment_method_click' : 'form_submit';
+    track(ev, { program: data.program || '', method: data.method || '' });
     var details = [];
     if (data.price) details.push('السعر: ' + data.price);
     if (data.method) details.push('طريقة الدفع: ' + data.method);
@@ -346,6 +394,7 @@
         e.preventDefault();
         reset();
         openModal(m);
+        track('consult_open', { link_location: (a.closest('section') || {}).id || 'page' });
         var f = form.elements['name'];
         if (f) setTimeout(function () { try { f.focus(); } catch (err) {} }, 60);
       });
@@ -369,6 +418,7 @@
 
       // open WhatsApp inside the click gesture so popup blockers allow it
       window.open(waHref(msg), '_blank');
+      track('whatsapp_click', { link_location: 'consult_modal' });
 
       postLead({
         type: 'استشارة مجانية — من الموقع',
@@ -444,6 +494,7 @@
   /* ---------------- boot ---------------- */
   function boot() {
     fillConfig();
+    startAnalytics();
 
     // language: remembered choice wins
     try { lang = localStorage.getItem('nf_lang') || 'ar'; } catch (e) {}

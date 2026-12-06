@@ -41,6 +41,14 @@ window.NF = {
     feedback: []                      // ["/assets/feedback/1.jpg", ...]
   },
 
+  /* ---- Analytics (فاضي = مش بيتحمل أصلاً) ---- */
+  analytics: {
+    ga: "G-557FQ92H5L",               // Google Analytics 4 (شغال)
+    clarity: "",                      // Microsoft Clarity project ID
+    metaPixel: "",                    // Meta (Facebook/Instagram) Pixel ID
+    tiktokPixel: ""                   // TikTok Pixel ID
+  },
+
   /* ---- Lead capture: Google Forms → Google Sheet + email (مجاني، على حساب جوجل بتاعه) ---- */
   lead: {
     formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfxjN5LqSyYT4LgFa_mivNmWwJ-73NBg-HvWPUbLl-9qmslBQ/formResponse",
