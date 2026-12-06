@@ -44,7 +44,7 @@ window.NF = {
   /* ---- Analytics (فاضي = مش بيتحمل أصلاً) ---- */
   analytics: {
     ga: "G-557FQ92H5L",               // Google Analytics 4 (شغال)
-    clarity: "",                      // Microsoft Clarity project ID
+    clarity: "zoyywp14pm",                    // Microsoft Clarity project ID
     metaPixel: "",                    // Meta (Facebook/Instagram) Pixel ID
     tiktokPixel: ""                   // TikTok Pixel ID
   },
