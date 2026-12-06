@@ -72,7 +72,8 @@
 .soon{align-self:flex-start;margin-top:12px;font-size:10.5px;letter-spacing:.2em;font-weight:900;color:#04170f;background:var(--green);padding:5px 10px;border-radius:6px}
 
 /* ---------- payment ---------- */
-.pay-grid{align-items:stretch;grid-template-columns:repeat(3,1fr)}
+.pay-grid{align-items:stretch}
+@media (min-width:781px){.pay-grid{grid-template-columns:repeat(3,1fr)}}
 .pay-card h3{margin:0 0 10px;font-size:1.15rem}
 .pay-card .handle{font-weight:900;color:var(--green-2);font-size:1.02rem;margin:0 0 10px;word-break:break-word}
 .pay-card .hint{margin:0;font-size:14px;color:var(--muted)}
