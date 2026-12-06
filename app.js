@@ -1,94 +1,332 @@
+/* NEXT PHASE — app.js (v4)
+   كل البيانات اللي محتاجة عادل في config.js. الملف ده مش محتاج تعديل. */
 (function () {
-  var lang = localStorage.getItem('nf_lang') || 'ar';
-  var docEl = document.documentElement;
+  'use strict';
 
+  var CFG = window.NF || {};
+  var doc = document.documentElement;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var lang = 'ar';
+
+  /* ---------------- language ---------------- */
   function applyLang() {
-    docEl.lang = lang;
-    docEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.querySelectorAll('[data-en]').forEach(function (el) {
+    doc.lang = lang;
+    doc.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    $$('[data-en]').forEach(function (el) {
       if (!el.dataset.ar) el.dataset.ar = el.textContent;
       el.textContent = lang === 'en' ? el.dataset.en : el.dataset.ar;
     });
-    document.querySelectorAll('[data-ph-ar]').forEach(function (el) {
-      el.placeholder = lang === 'en' ? (el.dataset.phEn || '') : el.dataset.phAr;
+    $$('[data-ph-en]').forEach(function (el) {
+      el.placeholder = lang === 'en' ? (el.dataset.phEn || '') : (el.dataset.phAr || '');
     });
-    var b = document.getElementById('lang');
+    var b = $('#lang');
     if (b) b.textContent = lang === 'ar' ? 'EN' : 'عربي';
     document.title = lang === 'en'
-      ? 'Next Phase — online training with Coach Abdalla'
+      ? 'Next Phase — Online training with Coach Abdalla'
       : 'نيكست فيز | Next Phase — تدريب أونلاين مع كوتش عبدالله';
+    applyWa();
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    applyLang();
+  /* ---------------- whatsapp links ---------------- */
+  function waHref(msg) {
+    var n = (CFG.whatsapp || '').replace(/[^\d]/g, '');
+    if (!n) return '#apply';
+    return 'https://wa.me/' + n + (msg ? '?text=' + encodeURIComponent(msg) : '');
+  }
+  function applyWa() {
+    $$('[data-wa]').forEach(function (a) {
+      var msg = a.dataset.wa;
+      if (lang === 'en') msg = a.dataset.waEn || msg;
+      a.setAttribute('href', waHref(msg));
+      if (CFG.whatsapp) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
+      else { a.removeAttribute('target'); }
+    });
+  }
 
-    var langBtn = document.getElementById('lang');
-    if (langBtn) langBtn.addEventListener('click', function () {
-      lang = lang === 'ar' ? 'en' : 'ar';
-      localStorage.setItem('nf_lang', lang);
-      applyLang();
+  /* ---------------- config → page ---------------- */
+  function fillConfig() {
+    var P = CFG.prices || {};
+    $$('[data-price]').forEach(function (el) {
+      var k = el.dataset.price;
+      if (P[k]) { el.textContent = P[k]; el.parentElement.classList.remove('ph-price'); }
     });
 
-    var burger = document.getElementById('burger');
-    var nav = document.getElementById('nav');
+    var PAY = CFG.pay || {};
+    $$('[data-pay]').forEach(function (el) {
+      var k = el.dataset.pay, v = PAY[k];
+      el.textContent = v ? v : (lang === 'en' ? 'To be added' : 'يتحدد');
+    });
+
+    // optional stats (clients / years) — hidden until real numbers exist
+    var S = CFG.stats || {};
+    if (S.clients) $$('[data-key="clients"]').forEach(function (b) {
+      b.dataset.count = String(S.clients).replace(/[^\d]/g, '');
+      b.closest('.opt-stat').hidden = false;
+    });
+    if (S.years) $$('[data-key="years"]').forEach(function (b) {
+      b.dataset.count = String(S.years).replace(/[^\d]/g, '');
+      b.closest('.opt-stat').hidden = false;
+    });
+
+    // links
+    var L = CFG.links || {};
+    if (L.instagram) { var ig = $('#ig-link'); if (ig) ig.href = L.instagram; }
+    if (L.facebook) { var fb = $('#foot-fb'); if (fb) { fb.href = L.facebook; fb.hidden = false; } }
+    if (L.youtube) { var yt = $('#foot-yt'); if (yt) { yt.href = L.youtube; yt.hidden = false; } }
+
+    // media
+    var M = CFG.media || {};
+    if (M.heroVideo) {
+      var hv = $('#hero-video');
+      hv.src = M.heroVideo; hv.hidden = false;
+      hv.play().catch(function () {});
+    }
+    if (M.videos) {
+      var slot = $('#vid-slot');
+      slot.innerHTML = '<video src="' + M.videos + '" controls playsinline preload="metadata"></video>';
+    }
+    if (M.taptap && (M.taptap.number || M.taptap.name)) {
+      var tt = $('#taptap-line');
+      tt.innerHTML = 'Tap Tap Send: <b>' + (M.taptap.number || '') + '</b>' +
+        (M.taptap.name ? ' — ' + M.taptap.name : '');
+      tt.hidden = false;
+    }
+  }
+
+  /* ---------------- galleries ---------------- */
+  function buildGallery(sel, list, labelAr, labelEn, kind) {
+    var box = $(sel);
+    if (!box) return;
+    box.innerHTML = '';
+    if (list && list.length) {
+      list.forEach(function (src) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tile';
+        b.innerHTML = '<img src="' + src + '" alt="" loading="lazy">';
+        b.addEventListener('click', function () { openLightbox(src); });
+        box.appendChild(b);
+      });
+      return;
+    }
+    var n = kind === 'shots' ? 5 : 8;
+    for (var i = 0; i < n; i++) {
+      var d = document.createElement('div');
+      d.className = 'tile ph';
+      d.setAttribute('data-en', labelEn);
+      d.setAttribute('data-ar', labelAr);
+      d.textContent = lang === 'en' ? labelEn : labelAr;
+      box.appendChild(d);
+    }
+  }
+
+  function openLightbox(src) {
+    var lb = $('#lightbox');
+    $('#lightbox-img').src = src;
+    lb.hidden = false;
+    document.body.classList.add('modal-open');
+  }
+
+  /* ---------------- intro ---------------- */
+  function intro() {
+    var el = $('#intro');
+    if (!el) return;
+    var seen = false;
+    try { seen = sessionStorage.getItem('nf_intro') === '1'; } catch (e) {}
+    if (seen) { el.remove(); return; }
+    try { sessionStorage.setItem('nf_intro', '1'); } catch (e) {}
+    var t = setTimeout(close, 1500);
+    function close() { clearTimeout(t); el.classList.add('out'); setTimeout(function () { el.remove(); }, 500); }
+    var sk = $('#intro-skip');
+    if (sk) sk.addEventListener('click', close);
+  }
+
+  /* ---------------- count up ---------------- */
+  function countUp() {
+    var els = $$('.cnt');
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target; io.unobserve(el);
+        var target = parseInt(el.dataset.count || '0', 10) || 0;
+        var suffix = el.dataset.suffix || '';
+        if (!target) return;
+        var t0 = performance.now(), dur = 1100;
+        function step(now) {
+          var p = Math.min(1, (now - t0) / dur);
+          var v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          el.textContent = v + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: .4 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------------- reveal ---------------- */
+  function reveal() {
+    if (!('IntersectionObserver' in window)) return;
+    var els = $$('.card, .step, .gal, .next-box, .abroad, .vid-slot');
+    els.forEach(function (e) { e.classList.add('rv'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: .12 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------------- header / nav ---------------- */
+  function chrome() {
+    var hdr = $('#hdr');
+    var onScroll = function () { hdr.classList.toggle('on', window.scrollY > 24); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+    var burger = $('#burger'), nav = $('#nav');
     if (burger) burger.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    nav && nav.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        nav.classList.remove('open');
-        burger && burger.setAttribute('aria-expanded', 'false');
+    $$('#nav a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.classList.remove('open'); });
+    });
+  }
+
+  /* ---------------- modals ---------------- */
+  function openModal(el) { el.hidden = false; document.body.classList.add('modal-open'); }
+  function closeModal(el) { el.hidden = true; if (!$$('.modal:not([hidden])').length) document.body.classList.remove('modal-open'); }
+
+  var PKG = {
+    challenge: { ar: 'تحدي الـ90 يوم', en: 'The 90-day challenge', priceKey: 'challenge' },
+    plan: { ar: 'خطة تدريب', en: 'Training plan', priceKey: 'plan' }
+  };
+  var pendingPkg = null;
+
+  function openPolicy(pkg) {
+    pendingPkg = pkg || null;
+    var m = $('#policy');
+    var cb = $('#terms-ok');
+    cb.checked = false;
+    $('#terms-go').disabled = true;
+    $('#terms-go').style.opacity = '.5';
+    openModal(m);
+  }
+
+  function openPay(key) {
+    var p = PKG[key]; if (!p) return;
+    $('#pay-title').textContent = lang === 'en' ? p.en : p.ar;
+    var price = (CFG.prices || {})[p.priceKey];
+    var pe = $('#pay-price');
+    pe.innerHTML = price ? price : '<span>' + (lang === 'en' ? '[price to be set]' : '[السعر يتحدد]') + '</span>';
+    $('#pay-program').value = p.ar;
+    $('#pay-msg').textContent = '';
+    $('#pay-msg').className = 'msg';
+    $('#pay-next').hidden = true;
+    $$('.pay-m').forEach(function (b) { b.classList.remove('on'); });
+    openModal($('#pay'));
+  }
+
+  /* ---------------- leads ---------------- */
+  function postLead(data) {
+    var url = CFG.formEndpoint;
+    if (!url) return Promise.resolve();
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    }).catch(function () { /* never block the visitor on the network */ });
+  }
+
+  function digits(s) { return (s || '').replace(/[^\d]/g, ''); }
+
+  /* ---------------- payment flow ---------------- */
+  function payFlow() {
+    var form = $('#pay-form');
+    if (!form) return;
+
+    $$('.pay-m').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var name = form.elements['name'].value.trim();
+        var wa = form.elements['whatsapp'].value.trim();
+        var msg = $('#pay-msg');
+        if (name.length < 3) { msg.className = 'msg err'; msg.textContent = lang === 'en' ? 'Enter your full name.' : 'اكتب اسمك الكامل.'; form.elements['name'].focus(); return; }
+        if (digits(wa).length < 8) { msg.className = 'msg err'; msg.textContent = lang === 'en' ? 'Enter a valid WhatsApp number.' : 'اكتب رقم واتساب صحيح.'; form.elements['whatsapp'].focus(); return; }
+
+        var method = btn.dataset.method;
+        $$('.pay-m').forEach(function (b) { b.classList.remove('on'); });
+        btn.classList.add('on');
+        msg.className = 'msg'; msg.textContent = '';
+
+        var program = $('#pay-program').value;
+        var price = (CFG.prices || {})[PKG.challenge.ar === program ? 'challenge' : 'plan'] || '';
+        postLead({
+          type: 'طلب دفع — من الموقع',
+          name: name,
+          whatsapp: wa,
+          program: program,
+          price: price || 'لسه مش محدد',
+          method: method
+        });
+
+        var PAY = CFG.pay || {};
+        var handle = PAY[method] || '';
+        var labels = { instapay: 'InstaPay', vodafone: lang === 'en' ? 'Vodafone Cash' : 'فودافون كاش', telda: 'Telda' };
+        var instr = $('#pay-instr');
+        if (handle) {
+          instr.innerHTML = (lang === 'en'
+            ? 'Send the payment to <b>' + handle + '</b> via ' + labels[method] + ', then send the screenshot on WhatsApp.'
+            : 'حوّل على <b>' + handle + '</b> عن طريق ' + labels[method] + '، وبعدها ابعت الاسكرين شوت على واتساب.');
+          var copy = $('#pay-copy');
+          copy.hidden = false;
+          copy.onclick = function () {
+            if (navigator.clipboard) navigator.clipboard.writeText(handle);
+            copy.textContent = lang === 'en' ? 'Copied' : 'اتنسخ';
+            setTimeout(function () { copy.textContent = lang === 'en' ? 'Copy' : 'انسخ'; }, 1600);
+          };
+        } else {
+          instr.innerHTML = (lang === 'en'
+            ? 'Payment details for <b>' + labels[method] + '</b> are not published yet. Message us on WhatsApp and we will send them right away.'
+            : 'بيانات <b>' + labels[method] + '</b> لسه مش متاحة على الموقع. كلمنا على واتساب وهنبعتلك بيانات الدفع على طول.');
+          $('#pay-copy').hidden = true;
+        }
+
+        var waMsg = (lang === 'en'
+          ? 'Hi Next Phase, I want to pay for ' + program + ' via ' + labels[method] + '. Name: ' + name
+          : 'أهلاً نيكست فيز، أنا عايز أدفع لبرنامج ' + program + ' عن طريق ' + labels[method] + '. الاسم: ' + name);
+        var waBtn = $('#pay-wa');
+        waBtn.setAttribute('href', waHref(waMsg));
+        if (CFG.whatsapp) { waBtn.setAttribute('target', '_blank'); waBtn.setAttribute('rel', 'noopener'); }
+
+        $('#pay-next').hidden = false;
       });
     });
 
-    var hdr = document.getElementById('hdr');
-    function onScroll() {
-      if (window.scrollY > 24) hdr.classList.add('on'); else hdr.classList.remove('on');
-    }
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+  }
 
-    // reveal on scroll
-    var targets = document.querySelectorAll('.card,.step,.shot,.strip,h2,.sub,.stats,.about,.apply-wrap,.cta-band .wrap');
-    targets.forEach(function (el) { el.classList.add('rv'); });
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      targets.forEach(function (el) { io.observe(el); });
-      // fail-safe: never leave content invisible
-      setTimeout(function () { targets.forEach(function (el) { el.classList.add('in'); }); }, 1400);
-    } else {
-      targets.forEach(function (el) { el.classList.add('in'); });
-    }
+  /* ---------------- apply form ---------------- */
+  function applyForm() {
+    var form = $('#apply-form');
+    if (!form) return;
+    var out = $('#form-msg');
 
-    // form
-    var form = document.getElementById('apply-form');
-    var msg = document.getElementById('form-msg');
-    function say(text, kind) {
-      if (!msg) return;
-      msg.textContent = text;
-      msg.className = 'msg ' + (kind || '');
-    }
-    var params = new URLSearchParams(location.search);
-    if (params.get('sent') === '1' && msg) {
-      say(lang === 'en'
-        ? 'Your request is in. We will message you on WhatsApp as soon as we can.'
-        : 'وصلنا طلبك. هنكلمك على واتساب في أقرب وقت.', 'ok');
-    }
-
-    if (form) form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
       var en = lang === 'en';
       var name = form.elements['name'].value.trim();
       var wa = form.elements['whatsapp'].value.trim();
       var goal = form.elements['goal'].value.trim();
       var consent = form.elements['consent'].checked;
+      var bot = form.elements['bot-field'];
+      if (bot && bot.value) return;
+
+      function say(t, cls) { out.className = 'msg ' + (cls || 'ok'); out.textContent = t; }
+
       if (name.length < 3) return say(en ? 'Enter your full name.' : 'اكتب اسمك الكامل.', 'err');
-      if (wa.replace(/[^\d]/g, '').length < 8) return say(en ? 'Enter a valid WhatsApp number.' : 'اكتب رقم واتساب صحيح.', 'err');
+      if (digits(wa).length < 8) return say(en ? 'Enter a valid WhatsApp number.' : 'اكتب رقم واتساب صحيح.', 'err');
       if (goal.length < 3) return say(en ? 'Tell us your main goal.' : 'قولنا هدفك الأساسي.', 'err');
       if (!consent) return say(en ? 'Please agree to be contacted first.' : 'لازم توافق على التواصل الأول.', 'err');
 
@@ -96,39 +334,83 @@
       var label = btn.textContent;
       btn.disabled = true;
       btn.textContent = en ? 'Sending…' : 'بتبعت…';
-      say('');
 
-      var payload = {
+      postLead({
+        type: 'استفسار من الفورم',
         name: name,
         whatsapp: wa,
         program: form.elements['program'].value,
         goal: goal,
-        message: form.elements['message'].value,
-        _subject: 'استفسار جديد من موقع نيكست فيز',
-        _template: 'table',
-        _captcha: 'false',
-        _honey: form.elements['bot-field'] ? form.elements['bot-field'].value : ''
-      };
-      fetch('https://formsubmit.co/ajax/e1a7405fbdfca784a0388027642604f9', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      }).then(function (r) {
-        if (!r.ok) throw new Error('http ' + r.status);
-        return r.json();
-      }).then(function (j) {
-        form.reset();
+        message: form.elements['message'].value
+      }).then(function () {
         say(en
           ? 'Your request is in. We will message you on WhatsApp as soon as we can.'
-          : 'وصلنا طلبك. هنكلمك على واتساب في أقرب وقت.', 'ok');
+          : 'وصلنا طلبك. هنكلمك على واتساب في أقرب وقت.');
+        form.reset();
       }).catch(function () {
         say(en
-          ? 'Something went wrong. Try again, or message us on Instagram.'
-          : 'حصلت مشكلة. جرب تاني أو كلمنا على إنستجرام.', 'err');
+          ? 'Something went wrong. Message us on WhatsApp instead.'
+          : 'حصلت مشكلة. كلمنا على واتساب بدل الفورم.', 'err');
       }).then(function () {
         btn.disabled = false;
         btn.textContent = label;
       });
     });
-  });
+  }
+
+  /* ---------------- boot ---------------- */
+  function boot() {
+    fillConfig();
+
+    // language: remembered choice wins
+    try { lang = localStorage.getItem('nf_lang') || 'ar'; } catch (e) {}
+    applyLang();
+    var lb = $('#lang');
+    if (lb) lb.addEventListener('click', function () {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      try { localStorage.setItem('nf_lang', lang); } catch (e) {}
+      applyLang();
+      fillConfig();
+      buildGallery('#gal-results', (CFG.media || {}).results, '[قبل / بعد]', '[Before / after]', 'results');
+      buildGallery('#gal-feedback', (CFG.media || {}).feedback, '[رسالة من عميل]', '[Client message]', 'shots');
+    });
+
+    buildGallery('#gal-results', (CFG.media || {}).results, '[قبل / بعد]', '[Before / after]', 'results');
+    buildGallery('#gal-feedback', (CFG.media || {}).feedback, '[رسالة من عميل]', '[Client message]', 'shots');
+
+    chrome(); payFlow(); applyForm(); intro(); countUp(); reveal();
+
+    // package buttons → policy gate → payment modal
+    $$('[data-pkg]').forEach(function (b) {
+      b.addEventListener('click', function () { openPolicy(b.dataset.pkg); });
+    });
+    var cb = $('#terms-ok'), go = $('#terms-go');
+    if (cb) cb.addEventListener('change', function () {
+      go.disabled = !cb.checked;
+      go.style.opacity = cb.checked ? '1' : '.5';
+    });
+    if (go) go.addEventListener('click', function () {
+      if (!cb.checked) return;
+      var pkg = pendingPkg;
+      closeModal($('#policy'));
+      if (pkg) openPay(pkg);
+    });
+    var tl = $('#open-terms');
+    if (tl) tl.addEventListener('click', function () { openPolicy(null); });
+
+    // close handlers
+    $$('[data-close]').forEach(function (b) {
+      b.addEventListener('click', function () { closeModal(b.closest('.modal')); });
+    });
+    $$('.modal').forEach(function (m) {
+      m.addEventListener('click', function (e) { if (e.target === m) closeModal(m); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      $$('.modal:not([hidden])').forEach(closeModal);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();

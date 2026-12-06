@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نيكست فيز | Next Phase — تدريب أونلاين مع كوتش عبدالله</title>
-<meta name="description" content="نيكست فيز: تدريب أونلاين مع كوتش عبدالله. بنحدد مرحلتك الأول، وبعدها خطة تدريب وتغذية على مقاسك مع متابعة مستمرة. احجز استشارتك المجانية.">
+<meta name="description" content="نيكست فيز: تدريب أونلاين مع كوتش عبدالله. بنحدد مرحلتك الأول، وبعدها خطة تدريب وتغذية على مقاسك مع متابعة مستمرة. احجز استشارتك المجانية أو اشترك في تحدي الـ90 يوم.">
 <meta name="theme-color" content="#0a0a0b">
 <meta property="og:title" content="نيكست فيز | Next Phase">
 <meta property="og:description" content="تدريب أونلاين مع كوتش عبدالله — افهم مرحلتك، وابدأ خطة على مقاسك.">
@@ -14,9 +14,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/components.css?v=4">
 </head>
 <body>
+
+<!-- ===== intro ===== -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-in">
+    <p class="intro-k"><span class="dot"></span> NEXT PHASE // ONLINE</p>
+    <img src="/assets/logo-light.png" alt="Next Phase" width="180" height="52">
+    <div class="intro-bar"><i></i></div>
+    <button type="button" id="intro-skip" data-en="Skip">تخطي</button>
+  </div>
+</div>
 
 <header id="hdr">
   <div class="wrap bar">
@@ -26,22 +37,27 @@
     <nav id="nav">
       <a href="#features" data-en="Features">المميزات</a>
       <a href="#results" data-en="Results">النتايج</a>
-      <a href="#reviews" data-en="Reviews">آراء العملاء</a>
+      <a href="#reviews" data-en="Reviews">قالوا عنا</a>
       <a href="#packages" data-en="Programs">البرامج</a>
+      <a href="#payment" data-en="Payment">الدفع</a>
       <a href="#faq" data-en="FAQ">الأسئلة</a>
     </nav>
     <div class="bar-actions">
       <button class="lang" id="lang" aria-label="language">EN</button>
-      <a class="btn sm" href="#apply" data-en="Book now">احجز استشارة</a>
+      <a class="btn wa sm" data-wa="عايز أعرف أكتر عن برامج نيكست فيز" href="#apply">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3-.9s-3.3-3.4-3.4-3.6c-.1-.2-.8-1.1-.8-2.1s.5-1.5.7-1.7c.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.5 1 1.8 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+        <span data-en="Chat now">كلمنا واتساب</span>
+      </a>
       <button class="burger" id="burger" aria-label="menu" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>
 
 <main>
-<!-- HERO -->
+<!-- ===== HERO ===== -->
 <section class="hero" id="top">
   <div class="hero-bg" aria-hidden="true"></div>
+  <video class="hero-video" id="hero-video" autoplay muted loop playsinline hidden></video>
   <div class="wrap hero-in">
     <p class="kicker"><span class="dot"></span><span data-en="ONLINE TRAINING — NEXT PHASE">تدريب أونلاين — نيكست فيز</span></p>
     <h1>
@@ -50,19 +66,27 @@
     </h1>
     <p class="lede" data-en="Online training with Coach Abdalla. We find the stage you are in first, then build your training and nutrition plan around you — with real follow-up until you get there.">تدريب أونلاين مع كوتش عبدالله. بنحدد المرحلة اللي انت فيها الأول، وبعدها خطة تدريب وتغذية مبنية عليك، ومتابعة مستمرة لحد ما توصل.</p>
     <div class="cta-row">
-      <a class="btn" href="#apply" data-en="Book your free consultation">احجز استشارتك المجانية</a>
-      <a class="btn o" href="#packages" data-en="See programs">شوف البرامج</a>
+      <a class="btn" href="#packages" data-en="Start now">ابدأ دلوقتي</a>
+      <a class="btn o" href="#apply" data-en="Free consultation">استشارتك المجانية</a>
     </div>
     <ul class="stats">
-      <li><b data-en="100%">100%</b><span data-en="Online">أونلاين</span></li>
-      <li><b data-en="90">90</b><span data-en="Day challenge">يوم تحدي</span></li>
-      <li><b data-en="Coach">كوتش</b><span data-en="Follow-up">متابعة</span></li>
+      <li><b class="cnt" data-count="100" data-suffix="%">100%</b><span data-en="Online">أونلاين</span></li>
+      <li><b class="cnt" data-count="90">90</b><span data-en="Day challenge">يوم تحدي</span></li>
+      <li class="opt-stat" hidden><b class="cnt" data-count="0" data-key="clients">0</b><span data-en="Clients coached">متدرب معانا</span></li>
+      <li class="opt-stat" hidden><b class="cnt" data-count="0" data-key="years">0</b><span data-en="Years experience">سنين خبرة</span></li>
     </ul>
   </div>
-  <a class="scroll" href="#features" aria-hidden="true"><span data-en="Scroll">انزل تحت</span> ↓</a>
+  <div class="seal" aria-hidden="true">
+    <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+      <text><textPath href="#circ">NEXT PHASE • TRAIN SMART • NO SHORTCUTS • </textPath></text>
+      <circle cx="60" cy="60" r="16" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M56 55v10M64 55v10M52 58v4M68 58v4M56 60h8" stroke="currentColor" stroke-width="1.6" fill="none"/>
+    </svg>
+  </div>
+  <a class="scroll" href="#videos" aria-hidden="true"><span data-en="Scroll">انزل تحت</span> ↓</a>
 </section>
 
-<!-- MARQUEE -->
+<!-- ===== MARQUEE ===== -->
 <div class="marquee" aria-hidden="true">
   <div class="track">
     <span>افهم مرحلتك</span><i>◆</i><span class="out">التزام</span><i>◆</i><span>استمرارية</span><i>◆</i><span class="out">خطة شخصية</span><i>◆</i><span>مفيش طرق مختصرة</span><i>◆</i><span class="out">كل يوم خطوة</span><i>◆</i><span>تدريب أونلاين</span><i>◆</i><span class="out">عادات صحية</span><i>◆</i>
@@ -70,7 +94,23 @@
   </div>
 </div>
 
-<!-- FEATURES -->
+<!-- ===== VIDEOS ===== -->
+<section id="videos" class="sec videos-sec">
+  <div class="wrap">
+    <div class="vid-head">
+      <h2><span data-en="This is">ده</span> <em data-en="the work.">شغلنا.</em></h2>
+      <p class="sub" data-en="Training clips and client results from Next Phase.">مقاطع من تدريب نيكست فيز ونتايج المتدربين.</p>
+    </div>
+    <div class="vid-slot" id="vid-slot">
+      <div class="vid-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>
+        <p data-en="[Training video goes here]">[فيديو التدريب هيتضاف هنا]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
 <section id="features" class="sec">
   <div class="wrap">
     <h2><span data-en="Everything you need">كل اللي محتاجه</span> <em data-en="to start right">علشان تبدأ صح</em></h2>
@@ -100,27 +140,22 @@
   </div>
 </section>
 
-<!-- RESULTS -->
+<!-- ===== RESULTS ===== -->
 <section id="results" class="sec alt">
   <div class="wrap">
     <h2><span data-en="Real people.">ناس حقيقية.</span> <em data-en="Real results.">نتايج حقيقية.</em></h2>
-    <p class="sub" data-en="Before and after photos from Next Phase clients go here.">صور قبل وبعد من شغل نيكست فيز هتتضاف هنا.</p>
-    <div class="strip">
-      <div class="shot ph"><span data-en="Before / after">قبل / بعد</span></div>
-      <div class="shot ph"><span data-en="Before / after">قبل / بعد</span></div>
-      <div class="shot ph"><span data-en="Before / after">قبل / بعد</span></div>
-      <div class="shot ph"><span data-en="Before / after">قبل / بعد</span></div>
-    </div>
-    <p class="note" data-en="[Photos and videos will be added from real Next Phase work]">[الصور والفيديوهات هتتضاف من شغل نيكست فيز]</p>
+    <p class="sub" data-en="Before and after photos from Next Phase clients. Tap any photo to see it bigger.">صور قبل وبعد من شغل نيكست فيز. دوس على أي صورة تشوفها أكبر.</p>
+    <div class="gal" id="gal-results"></div>
   </div>
 </section>
 
-<!-- REVIEWS -->
+<!-- ===== REVIEWS / WHATSAPP SCREENSHOTS ===== -->
 <section id="reviews" class="sec">
   <div class="wrap">
-    <h2><span data-en="What clients">آراء</span> <em data-en="say.">العملاء.</em></h2>
-    <p class="sub" data-en="Real words from real clients go here.">كلام المتدربين الحقيقي هيتضاف هنا.</p>
-    <div class="grid g3">
+    <h2><span data-en="In their">على</span> <em data-en="own words.">لسانهم.</em></h2>
+    <p class="sub" data-en="Real messages from Next Phase clients, straight from WhatsApp.">رسايل حقيقية من متدربين نيكست فيز، من واتساب على طول.</p>
+    <div class="gal shots" id="gal-feedback"></div>
+    <div class="grid g3 quotes-row" id="quotes-row">
       <article class="card quote ph"><p data-en="[Client review]">[رأي عميل]</p><footer><b data-en="Name">الاسم</b><span data-en="Program">البرنامج</span></footer></article>
       <article class="card quote ph"><p data-en="[Client review]">[رأي عميل]</p><footer><b data-en="Name">الاسم</b><span data-en="Program">البرنامج</span></footer></article>
       <article class="card quote ph"><p data-en="[Client review]">[رأي عميل]</p><footer><b data-en="Name">الاسم</b><span data-en="Program">البرنامج</span></footer></article>
@@ -128,7 +163,7 @@
   </div>
 </section>
 
-<!-- ABOUT -->
+<!-- ===== ABOUT ===== -->
 <section id="about" class="sec alt">
   <div class="wrap about">
     <div>
@@ -140,18 +175,24 @@
         <footer><b data-en="Coach Abdalla">كوتش عبدالله</b><span data-en="Head coach — Next Phase">المدرب المسؤول — نيكست فيز</span></footer>
       </blockquote>
     </div>
-    <ul class="stats big">
-      <li><b data-en="90">90</b><span data-en="Day challenge">يوم تحدي</span></li>
-      <li><b data-en="100%">100%</b><span data-en="Online">أونلاين</span></li>
-    </ul>
+    <div class="about-side">
+      <div class="coach-ph" id="coach-ph">
+        <span data-en="[Coach photo]">[صورة الكوتش]</span>
+      </div>
+      <ul class="stats big">
+        <li><b class="cnt" data-count="90">90</b><span data-en="Day challenge">يوم تحدي</span></li>
+        <li><b class="cnt" data-count="100" data-suffix="%">100%</b><span data-en="Online">أونلاين</span></li>
+        <li class="opt-stat" hidden><b class="cnt" data-count="0" data-key="clients">0</b><span data-en="Clients">متدرب</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<!-- PACKAGES -->
+<!-- ===== PACKAGES ===== -->
 <section id="packages" class="sec">
   <div class="wrap">
     <h2><span data-en="Pick your">اختار</span> <em data-en="program">برنامجك</em></h2>
-    <p class="sub" data-en="Start with a free consultation, then pick what fits your stage.">ابدأ باستشارة مجانية، وبعدها اختار اللي يناسب مرحلتك.</p>
+    <p class="sub" data-en="Start with a free consultation, or go straight into a paid program and pay the way that suits you.">ابدأ باستشارة مجانية، أو ادخل على برنامج مدفوع وادفع بالطريقة اللي تريحك.</p>
     <div class="grid g3 pkgs">
       <article class="card pkg">
         <p class="tag" data-en="START HERE">ابدأ من هنا</p>
@@ -170,7 +211,7 @@
         <p class="badge" data-en="MOST POPULAR">الأكثر طلبًا</p>
         <p class="tag" data-en="90 DAYS">90 يوم</p>
         <h3 data-en="The 90-day challenge">تحدي الـ90 يوم</h3>
-        <p class="price ph-price"><span data-en="[price to be set]">[السعر يتحدد]</span></p>
+        <p class="price ph-price"><span data-en="[price to be set]" data-price="challenge">[السعر يتحدد]</span></p>
         <p data-en="A 90-day program with ongoing follow-up — a change in your body and your habits.">برنامج 90 يوم بمتابعة مستمرة — تغيير في الجسم والعادات.</p>
         <ul class="feat">
           <li data-en="A 90-day training plan">خطة تدريب 90 يوم</li>
@@ -178,12 +219,12 @@
           <li data-en="Follow-up with the coach through the challenge">متابعة مع الكوتش طول التحدي</li>
           <li data-en="The plan adjusts as you progress">تعديل الخطة مع تقدمك</li>
         </ul>
-        <a class="btn full" href="#apply" data-en="Start now">ابدأ دلوقتي</a>
+        <button class="btn full" type="button" data-pkg="challenge" data-en="Start now">ابدأ دلوقتي</button>
       </article>
       <article class="card pkg">
         <p class="tag" data-en="PERSONAL PLAN">خطة شخصية</p>
         <h3 data-en="Training plan">خطة تدريب</h3>
-        <p class="price ph-price"><span data-en="[price to be set]">[السعر يتحدد]</span></p>
+        <p class="price ph-price"><span data-en="[price to be set]" data-price="plan">[السعر يتحدد]</span></p>
         <p data-en="A plan built on your stage that you run yourself, at the gym or at home.">خطة مبنية على مرحلتك، تنفذها بنفسك في الجيم أو البيت.</p>
         <ul class="feat">
           <li data-en="A detailed training plan">خطة تدريب مفصلة</li>
@@ -191,26 +232,110 @@
           <li data-en="Exercise and technique explained">شرح تمارين وتكنيك</li>
           <li data-en="Optional follow-up">متابعة اختيارية</li>
         </ul>
-        <a class="btn o full" href="#apply" data-en="Ask about it">اسأل عنه</a>
+        <button class="btn o full" type="button" data-pkg="plan" data-en="Get it">اطلبها</button>
+      </article>
+    </div>
+    <p class="outside"><span data-en="Outside Egypt? Message us and we will send you the bank / transfer details.">بره مصر؟ كلمنا وهنبعتلك بيانات التحويل المناسبة لبلدك.</span>
+      <a data-wa="أنا بره مصر ومحتاج بيانات الدفع" href="#apply" data-en="Message us">كلمنا</a>
+    </p>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how" class="sec alt">
+  <div class="wrap">
+    <h2><span data-en="How it">إزاي</span> <em data-en="works">بنشتغل</em></h2>
+    <div class="grid g4 steps">
+      <div class="step"><b>01</b><h3 data-en="Pick your program">اختار برنامجك</h3><p data-en="Free consultation, the 90-day challenge, or a personal plan.">استشارة مجانية، تحدي الـ90 يوم، أو خطة شخصية.</p></div>
+      <div class="step"><b>02</b><h3 data-en="Pay the way you like">ادفع بالطريقة اللي تريحك</h3><p data-en="InstaPay, Vodafone Cash, Telda — or message us for a transfer from outside Egypt.">إنستاباي، فودافون كاش، أو Telda — أو كلمنا للتحويل من بره مصر.</p></div>
+      <div class="step"><b>03</b><h3 data-en="Send the screenshot">ابعت الاسكرين شوت</h3><p data-en="Send the payment confirmation on WhatsApp so we activate you.">ابعت تأكيد الدفع على واتساب علشان نفعل اشتراكك.</p></div>
+      <div class="step"><b>04</b><h3 data-en="Get your plan">استلم خطتك</h3><p data-en="Your plan arrives within 24–48 hours and the follow-up starts.">خطتك بتوصلك في 24–48 ساعة والمتابعة بتبدأ.</p></div>
+    </div>
+
+    <div class="next-box">
+      <div>
+        <p class="nb-k" data-en="NEXT STEP">الخطوة الجاية</p>
+        <h3 data-en="Send the payment screenshot on WhatsApp">ابعت صورة الدفع على واتساب</h3>
+        <ul class="mini">
+          <li data-en="Send the screenshot to our WhatsApp">ابعت الاسكرين شوت على واتساب</li>
+          <li data-en="Include your full name">اكتب اسمك الكامل</li>
+          <li data-en="Mention the program you paid for">اذكر البرنامج اللي دفعته</li>
+        </ul>
+      </div>
+      <a class="btn wa" data-wa="أنا دفعت وهبعت الاسكرين شوت" href="#apply">
+        <span data-en="Send on WhatsApp">ابعت على واتساب</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SHOP ===== -->
+<section id="shop" class="sec">
+  <div class="wrap">
+    <h2><span data-en="NEXT PHASE">نيكست فيز</span> <em data-en="shop.">ستور.</em></h2>
+    <p class="sub" data-en="Merch and supplements — coming soon.">لبس ومكملات — قريبًا.</p>
+    <div class="grid g2 shop-grid">
+      <article class="card shop-card">
+        <div class="shop-ph" aria-hidden="true">👕</div>
+        <h3 data-en="Training tees &amp; gear">تيشيرتات ولبس تدريب</h3>
+        <p data-en="Coming soon.">قريبًا.</p>
+        <span class="soon" data-en="COMING SOON">قريبًا</span>
+      </article>
+      <article class="card shop-card">
+        <div class="shop-ph" aria-hidden="true">🥤</div>
+        <h3 data-en="Supplements &amp; nutrition">مكملات وتغذية</h3>
+        <p data-en="Coming soon.">قريبًا.</p>
+        <span class="soon" data-en="COMING SOON">قريبًا</span>
       </article>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="sec alt">
+<!-- ===== PAYMENT ===== -->
+<section id="payment" class="sec alt">
   <div class="wrap">
-    <h2><span data-en="How it">إزاي</span> <em data-en="works">بنشتغل</em></h2>
-    <div class="grid g4 steps">
-      <div class="step"><b>01</b><h3 data-en="Book a free consultation">احجز استشارة مجانية</h3><p data-en="From the form below or on Instagram.">من الفورم تحت أو من إنستجرام.</p></div>
-      <div class="step"><b>02</b><h3 data-en="Know your stage">اعرف مرحلتك</h3><p data-en="We define the stage you are in first.">بنحدد المرحلة اللي انت فيها الأول.</p></div>
-      <div class="step"><b>03</b><h3 data-en="Start your plan">ابدأ خطة التدريب</h3><p data-en="A plan built on you, not on a template.">خطة على مقاسك انت، مش على قالب جاهز.</p></div>
-      <div class="step"><b>04</b><h3 data-en="Keep going">كمّل</h3><p data-en="Consistency is the difference. We stay with you step by step.">الالتزام هو الفرق. وإحنا معاك خطوة بخطوة.</p></div>
+    <h2><span data-en="Easy payment">طرق دفع</span> <em data-en="options">سهلة</em></h2>
+    <p class="sub" data-en="Pay with any major Egyptian wallet or app, then send the confirmation on WhatsApp.">ادفع بأي محفظة أو تطبيق مشهور في مصر، وبعدها ابعت التأكيد على واتساب.</p>
+    <div class="grid g4 pay-grid">
+      <article class="card pay-card" id="pay-card-instapay">
+        <h3>InstaPay</h3>
+        <p class="handle" data-pay="instapay">يتحدد</p>
+        <p class="hint" data-en="Send the payment and screenshot the confirmation.">ابعت الدفعة واعمل سكرين شوت للتأكيد.</p>
+      </article>
+      <article class="card pay-card" id="pay-card-vodafone">
+        <h3 data-en="Vodafone Cash">فودافون كاش</h3>
+        <p class="handle" data-pay="vodafone">يتحدد</p>
+        <p class="hint" data-en="Transfer and keep the transaction reference.">حوّل واحتفظ برقم العملية.</p>
+      </article>
+      <article class="card pay-card" id="pay-card-telda">
+        <h3>Telda</h3>
+        <p class="handle" data-pay="telda">يتحدد</p>
+        <p class="hint" data-en="Search the username in Telda and send.">دور على اليوزرنيم في Telda وابعت.</p>
+      </article>
+      <article class="card pay-card soon-card">
+        <h3 data-en="Fawry">فوري</h3>
+        <p class="handle">قريبًا</p>
+        <p class="hint" data-en="Fawry is not live yet.">فوري لسه مش متاح.</p>
+      </article>
     </div>
+
+    <div class="abroad">
+      <div class="abroad-txt">
+        <p class="nb-k" data-en="OUTSIDE EGYPT?">بره مصر؟</p>
+        <h3 data-en="Transfer from anywhere">حوّل من أي مكان</h3>
+        <p data-en="Message us on WhatsApp and we will send you the transfer details for your country, or pay via Tap Tap Send.">كلمنا على واتساب وهنبعتلك بيانات التحويل المناسبة لبلدك، أو ادفع عن طريق Tap Tap Send.</p>
+        <p class="tt" id="taptap-line" hidden></p>
+      </div>
+      <a class="btn wa" data-wa="أنا بره مصر ومحتاج بيانات التحويل" href="#apply">
+        <span data-en="Message us">كلمنا</span>
+      </a>
+    </div>
+
+    <p class="note" data-en="After you pay, send the confirmation on WhatsApp and we activate your subscription.">بعد ما تدفع، ابعت التأكيد على واتساب ونفعّل اشتراكك.</p>
   </div>
 </section>
 
-<!-- APPLY -->
+<!-- ===== APPLY ===== -->
 <section id="apply" class="sec">
   <div class="wrap apply-wrap">
     <div>
@@ -219,17 +344,23 @@
       <ul class="mini">
         <li data-en="Free consultation, no commitment">استشارة مجانية من غير أي التزام</li>
         <li data-en="Your details stay with Next Phase only">بياناتك بتفضل مع نيكست فيز بس</li>
-        <li data-en="Prefer Instagram? Message us there.">تحب إنستجرام؟ كلمنا من هناك.</li>
+        <li data-en="Prefer WhatsApp? Message us directly.">تحب واتساب؟ كلمنا على طول.</li>
       </ul>
-      <a class="ig" href="https://www.instagram.com/next_phase_agency_" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
-        <span>@next_phase_agency_</span>
-      </a>
+      <div class="apply-links">
+        <a class="ig wa" data-wa="عايز أحجز استشارة مجانية" href="#apply">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3-.9s-3.3-3.4-3.4-3.6c-.1-.2-.8-1.1-.8-2.1s.5-1.5.7-1.7c.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.5 1 1.8 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+          <span data-en="WhatsApp">واتساب</span>
+        </a>
+        <a class="ig" id="ig-link" href="https://www.instagram.com/next_phase_agency_" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <span>@next_phase_agency_</span>
+        </a>
+      </div>
     </div>
 
-    <form id="apply-form" name="apply" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?sent=1#apply" novalidate>
-      <input type="hidden" name="form-name" value="apply">
-      <p class="hp"><label>Don’t fill this out: <input name="bot-field"></label></p>
+    <form id="apply-form" name="apply" novalidate>
+      <p class="hp"><label>Don’t fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="type" value="استفسار من الفورم">
 
       <label class="field">
         <span data-en="Full name">الاسم الكامل</span>
@@ -266,47 +397,163 @@
   </div>
 </section>
 
-<!-- FAQ -->
+<!-- ===== FAQ ===== -->
 <section id="faq" class="sec alt">
   <div class="wrap narrow">
     <h2><span data-en="Frequently asked">الأسئلة</span> <em data-en="questions">الشائعة</em></h2>
     <details><summary data-en="How does online training work?">التدريب أونلاين بيمشي إزاي؟</summary><p data-en="We define your stage and goal, send you a written training and nutrition plan in detail, and you follow up with the coach on WhatsApp.">بنحدد مرحلتك وهدفك، وبنبعتلك خطة تدريب وتغذية مكتوبة بالتفصيل، وبتتابع مع الكوتش على واتساب.</p></details>
     <details><summary data-en="Do I need a gym?">محتاج جيم؟</summary><p data-en="No. The plan is built around what you actually have — a full gym, a home setup, or minimal equipment.">لأ. الخطة بتتبني على الأدوات اللي عندك — جيم كامل أو البيت أو أدوات بسيطة.</p></details>
+    <details><summary data-en="How does payment work?">الدفع بيمشي إزاي؟</summary><p data-en="Pick your program, choose InstaPay, Vodafone Cash or Telda, pay, then send the screenshot on WhatsApp and we activate you.">اختار برنامجك، واختار إنستاباي أو فودافون كاش أو Telda، وادفع، وبعدها ابعت الاسكرين شوت على واتساب ونفعّل اشتراكك.</p></details>
     <details><summary data-en="Does the plan change over time?">الخطة بتتغير مع الوقت؟</summary><p data-en="Yes. As you progress and your results change, the coach adjusts the plan with you.">أيوه. مع تقدمك ونتايجك الكوتش بيعدّل الخطة معاك.</p></details>
     <details><summary data-en="Is the consultation really free?">الاستشارة فعلًا مجانية؟</summary><p data-en="Yes. No money and no commitment — we look at your stage and tell you where to start.">أيوه، مفيش فلوس ومفيش التزام — بنشوف مرحلتك ونقولك تبدأ إزاي.</p></details>
-    <details><summary data-en="How much do the programs cost?">البرامج سعرها كام؟</summary><p data-en="Prices are being set and will be published on this page. Until then, ask in the form or on Instagram.">الأسعار لسه بتتحدد وهتتنشر على الصفحة. لحد ما تنزل، اسأل في الفورم أو على إنستجرام.</p></details>
+    <details><summary data-en="How much do the programs cost?">البرامج سعرها كام؟</summary><p data-en="Prices are being set and will be published on this page. Until then, ask us on WhatsApp.">الأسعار لسه بتتحدد وهتتنشر على الصفحة. لحد ما تنزل، اسألنا على واتساب.</p></details>
   </div>
 </section>
 
-<!-- CTA -->
+<!-- ===== CTA ===== -->
 <section class="cta-band">
   <div class="wrap">
     <h2><span data-en="Ready to start">جاهز تبدأ</span> <em data-en="your next phase?">مرحلتك الجاية؟</em></h2>
     <p data-en="Your first consultation is free.">استشارتك الأولى مجانية.</p>
     <div class="cta-row">
-      <a class="btn" href="#apply" data-en="Book now">احجز دلوقتي</a>
-      <a class="btn o" href="https://www.instagram.com/next_phase_agency_" target="_blank" rel="noopener" data-en="Message on Instagram">كلمنا على إنستجرام</a>
+      <a class="btn" href="#packages" data-en="See programs">شوف البرامج</a>
+      <a class="btn o wa" data-wa="جاهز أبدأ مع نيكست فيز" href="#apply">
+        <span data-en="Chat on WhatsApp">كلمنا واتساب</span>
+      </a>
     </div>
+    <ul class="trust">
+      <li data-en="Pay with your own wallet">دفع من محفظتك</li>
+      <li data-en="Ongoing follow-up">متابعة مستمرة</li>
+      <li data-en="Fast reply on WhatsApp">رد سريع على واتساب</li>
+    </ul>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <div>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
       <img src="/assets/logo-light.png" alt="Next Phase" width="136" height="40">
-      <p class="tag" data-en="Online training — NEXT PHASE.">تدريب أونلاين — نيكست فيز.</p>
+      <p class="tag" data-en="Online training with Coach Abdalla — a plan built on your stage, and follow-up that keeps you going.">تدريب أونلاين مع كوتش عبدالله — خطة على مرحلتك، ومتابعة تخليك مكمل.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/next_phase_agency_" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a id="foot-fb" href="#" hidden aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+        <a id="foot-yt" href="#" hidden aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg></a>
+      </div>
     </div>
-    <nav>
-      <a href="#features" data-en="Features">المميزات</a>
-      <a href="#packages" data-en="Programs">البرامج</a>
-      <a href="#apply" data-en="Book">احجز</a>
-      <a href="https://www.instagram.com/next_phase_agency_" target="_blank" rel="noopener">Instagram</a>
-    </nav>
-    <p class="rights" data-en="© 2026 Next Phase. All rights reserved.">© 2026 نيكست فيز. جميع الحقوق محفوظة.</p>
+
+    <div class="foot-col">
+      <h4 data-en="Quick links">روابط سريعة</h4>
+      <nav>
+        <a href="#features" data-en="Features">المميزات</a>
+        <a href="#results" data-en="Results">النتايج</a>
+        <a href="#packages" data-en="Programs">البرامج</a>
+        <a href="#shop" data-en="Shop">الستور</a>
+        <a href="#faq" data-en="FAQ">الأسئلة</a>
+      </nav>
+    </div>
+
+    <div class="foot-col">
+      <h4 data-en="Payment">الدفع</h4>
+      <ul class="foot-pay">
+        <li><span>InstaPay:</span> <b data-pay="instapay">يتحدد</b></li>
+        <li><span data-en="Vodafone Cash">فودافون كاش</span>: <b data-pay="vodafone">يتحدد</b></li>
+        <li><span>Telda:</span> <b data-pay="telda">يتحدد</b></li>
+      </ul>
+    </div>
+
+    <div class="foot-col">
+      <h4 data-en="Contact">تواصل</h4>
+      <a class="foot-wa wa" data-wa="عايز أتكلم مع نيكست فيز" href="#apply">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3-.9s-3.3-3.4-3.4-3.6c-.1-.2-.8-1.1-.8-2.1s.5-1.5.7-1.7c.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.5 1 1.8 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+        <span data-en="WhatsApp support">دعم واتساب</span>
+      </a>
+      <p class="foot-note" data-en="We reply as fast as we can.">بنرد بأسرع ما نقدر.</p>
+    </div>
+
+    <div class="foot-bottom">
+      <p class="rights" data-en="© 2026 Next Phase. All rights reserved.">© 2026 نيكست فيز. جميع الحقوق محفوظة.</p>
+      <button type="button" class="terms-link" id="open-terms" data-en="Terms &amp; conditions">الشروط والأحكام</button>
+    </div>
   </div>
 </footer>
 
-<script src="/app.js?v=3"></script>
+<!-- floating whatsapp -->
+<a class="wa-fab wa" id="wa-fab" data-wa="عايز أعرف أكتر عن نيكست فيز" href="#apply" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3-.9s-3.3-3.4-3.4-3.6c-.1-.2-.8-1.1-.8-2.1s.5-1.5.7-1.7c.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.5 1 1.8 1.1.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+</a>
+
+<!-- ===== policy gate ===== -->
+<div class="modal" id="policy" hidden>
+  <div class="modal-card">
+    <button class="modal-x" type="button" data-close aria-label="close">✕</button>
+    <p class="modal-k" data-en="BEFORE YOU CONTINUE">قبل ما تكمل</p>
+    <h3 data-en="Terms &amp; conditions">الشروط والأحكام</h3>
+    <div class="terms-body">
+      <p data-en="[Draft — to be approved by Coach Abdalla before publishing]">[مسودة — محتاجة موافقة كوتش عبدالله قبل النشر]</p>
+      <p data-en="By paying and joining a Next Phase program you confirm that you have read and accept these terms.">بإتمام الدفع والاشتراك في برنامج من برامج نيكست فيز، انت بتأكد إنك قرأت الشروط دي وموافق عليها.</p>
+      <p data-en="Programs run for the agreed period (for example 90 days) and results vary from person to person depending on effort, consistency and following the plan.">البرامج مدةها المتفق عليها (مثلًا 90 يوم)، والنتايج بتختلف من شخص للتاني حسب الالتزام وتنفيذ الخطة.</p>
+      <p data-en="Payment is made through InstaPay, Vodafone Cash, Telda or a bank transfer we send you. Your subscription is activated after we receive and confirm the payment.">الدفع بيتم عن طريق إنستاباي أو فودافون كاش أو Telda أو تحويل بنكي بنبعتهولك. اشتراكك بيتفعّل بعد ما نستلم الدفع ونأكده.</p>
+      <p data-en="[Refund policy: to be confirmed by Coach Abdalla]">[سياسة الاسترجاع: تتحدد من كوتش عبدالله]</p>
+    </div>
+    <label class="check">
+      <input type="checkbox" id="terms-ok">
+      <span data-en="I have read and agree to the terms above.">قرأت الشروط فوق وموافق عليها.</span>
+    </label>
+    <button class="btn full" type="button" id="terms-go" data-en="I agree &amp; continue">أوافق وأكمل</button>
+  </div>
+</div>
+
+<!-- ===== payment modal ===== -->
+<div class="modal" id="pay" hidden>
+  <div class="modal-card">
+    <button class="modal-x" type="button" data-close aria-label="close">✕</button>
+    <p class="modal-k" data-en="YOU ARE STARTING">انت بتبدأ</p>
+    <h3 id="pay-title">تحدي الـ90 يوم</h3>
+    <p class="price" id="pay-price">[السعر يتحدد]</p>
+
+    <form id="pay-form" novalidate>
+      <input type="hidden" name="program" id="pay-program" value="">
+      <label class="field">
+        <span data-en="Full name">الاسم الكامل</span>
+        <input type="text" name="name" required autocomplete="name">
+      </label>
+      <label class="field">
+        <span data-en="WhatsApp number">رقم الواتساب</span>
+        <input type="tel" name="whatsapp" required autocomplete="tel" inputmode="tel">
+      </label>
+
+      <p class="pay-label" data-en="Choose how you want to pay:">اختار طريقة الدفع:</p>
+      <div class="pay-methods">
+        <button type="button" class="pay-m" data-method="instapay"><span>InstaPay</span><em data-pay="instapay">يتحدد</em></button>
+        <button type="button" class="pay-m" data-method="vodafone"><span data-en="Vodafone Cash">فودافون كاش</span><em data-pay="vodafone">يتحدد</em></button>
+        <button type="button" class="pay-m" data-method="telda"><span>Telda</span><em data-pay="telda">يتحدد</em></button>
+      </div>
+
+      <p class="msg" id="pay-msg" role="status" aria-live="polite"></p>
+
+      <div class="pay-next" id="pay-next" hidden>
+        <p class="pay-instr" id="pay-instr"></p>
+        <div class="pay-actions">
+          <button type="button" class="btn o sm" id="pay-copy" hidden data-en="Copy">انسخ</button>
+          <a class="btn wa sm" id="pay-wa" href="#apply" target="_blank" rel="noopener">
+            <span data-en="Send screenshot on WhatsApp">ابعت الاسكرين شوت على واتساب</span>
+          </a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== lightbox ===== -->
+<div class="modal lightbox" id="lightbox" hidden>
+  <button class="modal-x" type="button" data-close aria-label="close">✕</button>
+  <img id="lightbox-img" alt="">
+</div>
+
+<script src="/config.js?v=4"></script>
+<script src="/app.js?v=4"></script>
 </body>
 </html>
