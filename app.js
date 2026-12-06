@@ -604,6 +604,13 @@
         $$('.tier-card.challenge-hit').forEach(function (c) { c.classList.remove('challenge-hit'); });
         card.classList.add('challenge-hit');
         try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { card.scrollIntoView(); }
+        // photos above can still be loading and shift the page, so re-centre once the layout settles
+        [900, 1800].forEach(function (ms) {
+          setTimeout(function () {
+            var r = card.getBoundingClientRect();
+            if (Math.abs(r.top - (window.innerHeight - r.height) / 2) > 90) card.scrollIntoView({ behavior: 'auto', block: 'center' });
+          }, ms);
+        });
         showChallengeNote();
         track('challenge_click', { link_location: 'hero' });
         if (challengeTimer) clearTimeout(challengeTimer);
