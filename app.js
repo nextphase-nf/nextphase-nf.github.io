@@ -158,7 +158,7 @@
           '<button type="button" class="ph2" data-i="' + i + '"><img src="' + pr.after + '" alt="" loading="lazy"><span>' + lb[1] + '</span></button>' +
           '</div></div>';
       });
-      inner += '</div>' + (p.note ? '<div class="person-note">' + p.note + '</div>' : '');
+      inner += '</div>';
       card.innerHTML = inner;
       card.querySelectorAll('.ph1').forEach(function (b) {
         b.addEventListener('click', function () { openLightbox(p.pairs[+b.dataset.i].before); });

@@ -38,20 +38,20 @@ window.NF = {
     heroVideo: "",                    // mp4 للخلفية
     videos: "",                       // فيديو الشغل
     people: [                          // كارت لكل شخص: الاسم مرة واحدة والزوايا تحته
-      { name: "ديالو", note: "بلا زوج: صورة أمامية «بعد» إضافية، وصورة جانبية «قبل» مكررة", pairs: [
+      { name: "ديالو", pairs: [
         { ang: "أمامي", before: "/assets/r-dialo-front-before.webp", after: "/assets/r-dialo-front-after.webp" },
         { ang: "جانبي", before: "/assets/r-dialo-side-before.webp", after: "/assets/r-dialo-side-after.webp" },
         { ang: "خلفي", before: "/assets/r-dialo-back-before.webp", after: "/assets/r-dialo-back-after.webp" }
       ]},
-      { name: "علي الدسوقي", note: "بلا زوج: «قبل» أمامي بلا «بعد» أمامي، و«قبل» جانبي مكرر", pairs: [
+      { name: "علي الدسوقي", pairs: [
         { ang: "خلفي", before: "/assets/r-ali-back-before.webp", after: "/assets/r-ali-back-after.webp" },
         { ang: "جانبي", before: "/assets/r-ali-side-before.webp", after: "/assets/r-ali-side-after.webp" }
       ]},
-      { name: "مهند", note: "مقصوص من الصدر في الجهتين، ومن غير بلور لأن الرأس مش في الكادر", pairs: [
+      { name: "مهند", pairs: [
         { ang: "أمامي", before: "/assets/r-mohanad-front-before.webp", after: "/assets/r-mohanad-front-after.webp" },
         { ang: "جانبي", before: "/assets/r-mohanad-side-before.webp", after: "/assets/r-mohanad-side-after.webp" }
       ]},
-      { name: "خالد", note: "«قبل» في الصالة و«بعد» في الحمام، فحجم الجسم مش متساوي بالظبط في الجهتين", pairs: [
+      { name: "خالد", pairs: [
         { ang: "أمامي", before: "/assets/r-khaled-front1-before.webp", after: "/assets/r-khaled-front1-after.webp" },
         { ang: "أمامي", before: "/assets/r-khaled-front2-before.webp", after: "/assets/r-khaled-front2-after.webp" }
       ]}
