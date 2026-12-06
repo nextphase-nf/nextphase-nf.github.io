@@ -152,7 +152,7 @@
       var lb = lang === 'en' ? ['Before', 'After'] : ['قبل', 'بعد'];
       var inner = '<div class="person-head">' + p.name + '</div><div class="person-pairs">';
       (p.pairs || []).forEach(function (pr, i) {
-        inner += '<div class="pair-block"><div class="ang">' + (lang === 'en' ? (pr.angEn || pr.ang) : pr.ang) + '</div>' +
+        inner += '<div class="pair-block">' +
           '<div class="pair-imgs">' +
           '<button type="button" class="ph1" data-i="' + i + '"><img src="' + pr.before + '" alt="" loading="lazy"><span>' + lb[0] + '</span></button>' +
           '<button type="button" class="ph2" data-i="' + i + '"><img src="' + pr.after + '" alt="" loading="lazy"><span>' + lb[1] + '</span></button>' +

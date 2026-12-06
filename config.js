@@ -39,20 +39,20 @@ window.NF = {
     videos: "",                       // فيديو الشغل
     people: [                          // كارت لكل شخص: الاسم مرة واحدة والزوايا تحته
       { name: "ديالو", pairs: [
-        { ang: "أمامي", before: "/assets/r-dialo-front-before.webp", after: "/assets/r-dialo-front-after.webp" },
-        { ang: "جانبي", before: "/assets/r-dialo-side-before.webp", after: "/assets/r-dialo-side-after.webp" },
+        { before: "/assets/r-dialo-front-before.webp", after: "/assets/r-dialo-front-after.webp" },
+        { before: "/assets/r-dialo-side-before.webp", after: "/assets/r-dialo-side-after.webp" },
       ]},
       { name: "علي الدسوقي", pairs: [
-        { ang: "خلفي", before: "/assets/r-ali-back-before.webp", after: "/assets/r-ali-back-after.webp" },
-        { ang: "جانبي", before: "/assets/r-ali-side-before.webp", after: "/assets/r-ali-side-after.webp" }
+        { before: "/assets/r-ali-back-before.webp", after: "/assets/r-ali-back-after.webp" },
+        { before: "/assets/r-ali-side-before.webp", after: "/assets/r-ali-side-after.webp" }
       ]},
       { name: "مهند", pairs: [
-        { ang: "أمامي", before: "/assets/r-mohanad-front-before.webp", after: "/assets/r-mohanad-front-after.webp" },
-        { ang: "جانبي", before: "/assets/r-mohanad-side-before.webp", after: "/assets/r-mohanad-side-after.webp" }
+        { before: "/assets/r-mohanad-front-before.webp", after: "/assets/r-mohanad-front-after.webp" },
+        { before: "/assets/r-mohanad-side-before.webp", after: "/assets/r-mohanad-side-after.webp" }
       ]},
       { name: "خالد", pairs: [
-        { ang: "أمامي", before: "/assets/r-khaled-front1-before.webp", after: "/assets/r-khaled-front1-after.webp" },
-        { ang: "أمامي", before: "/assets/r-khaled-front2-before.webp", after: "/assets/r-khaled-front2-after.webp" }
+        { before: "/assets/r-khaled-front1-before.webp", after: "/assets/r-khaled-front1-after.webp" },
+        { before: "/assets/r-khaled-front2-before.webp", after: "/assets/r-khaled-front2-after.webp" }
       ]}
     ],
     results: [                       // كل زوج: before + after + اسم (اختياري)
