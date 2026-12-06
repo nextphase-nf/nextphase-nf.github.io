@@ -130,6 +130,7 @@
 .modal-k{margin:0;font-size:10.5px;letter-spacing:.24em;color:var(--green-2);font-weight:800}
 .modal-x{position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;border-radius:8px;border:1px solid #2c2c31;background:transparent;color:#a3a3ab;cursor:pointer;font-size:14px;line-height:1}
 .modal-x:hover{border-color:var(--green);color:#fff}
+.modal-card .modal-sub{margin:0 0 16px;color:#a3a3ab;font-size:14.5px;line-height:1.65}
 .modal-card .price{font-size:2rem;margin:10px 0 18px}
 .modal-card .price span{font-size:1rem;color:#8b8b93;border:1.5px dashed #3a3a41;border-radius:9px;padding:6px 12px;font-weight:700}
 .modal-card form{background:transparent;border:0;padding:0;gap:14px}

@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=6">
-<link rel="stylesheet" href="/components.css?v=6">
+<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/components.css?v=7">
 </head>
 <body>
 
@@ -67,7 +67,7 @@
     <p class="lede" data-en="Online training with Coach Abdalla. We find the stage you are in first, then build your training and nutrition plan around you — with real follow-up until you get there.">تدريب أونلاين مع كوتش عبدالله. بنحدد المرحلة اللي انت فيها الأول، وبعدها خطة تدريب وتغذية مبنية عليك، ومتابعة مستمرة لحد ما توصل.</p>
     <div class="cta-row">
       <a class="btn" href="#packages" data-en="Start now">ابدأ دلوقتي</a>
-      <a class="btn o" href="#apply" data-en="Free consultation">استشارتك المجانية</a>
+      <a class="btn o" href="#apply" data-consult data-en="Free consultation">استشارتك المجانية</a>
     </div>
     <ul class="stats">
       <li><b class="cnt" data-count="100" data-suffix="%">100%</b><span data-en="Online">أونلاين</span></li>
@@ -205,7 +205,7 @@
           <li data-en="We explain which program fits">بنشرحلك البرامج المناسبة</li>
           <li data-en="No commitment at all">مفيش أي التزام</li>
         </ul>
-        <a class="btn o full" href="#apply" data-en="Book free">احجز مجانًا</a>
+        <a class="btn o full" href="#apply" data-consult data-en="Book free">احجز مجانًا</a>
       </article>
       <article class="card pkg pop">
         <p class="badge" data-en="MOST POPULAR">الأكثر طلبًا</p>
@@ -542,13 +542,39 @@
   </div>
 </div>
 
+<!-- ===== free consultation modal ===== -->
+<div class="modal" id="consult" hidden>
+  <div class="modal-card">
+    <button class="modal-x" type="button" data-close aria-label="close">✕</button>
+    <p class="modal-k" data-en="FREE CONSULTATION">استشارة مجانية</p>
+    <h3 data-en="Book your free consultation">احجز استشارتك المجانية</h3>
+    <p class="modal-sub" data-en="Write your name, your number and your question. WhatsApp opens with the message ready — you only tap send.">اكتب اسمك ورقمك والسؤال اللي في دماغك، وواتساب هيفتح برسالة جاهزة — انت بس تدوس إرسال.</p>
+    <form id="consult-form" novalidate>
+      <label class="field">
+        <span data-en="Full name">الاسم الكامل</span>
+        <input type="text" name="name" required autocomplete="name">
+      </label>
+      <label class="field">
+        <span data-en="WhatsApp number">رقم الواتساب</span>
+        <input type="tel" name="whatsapp" required autocomplete="tel" inputmode="tel">
+      </label>
+      <label class="field">
+        <span data-en="What do you want to ask?">عايز تسأل عن إيه؟</span>
+        <textarea name="question" rows="3" required placeholder=""></textarea>
+      </label>
+      <p class="msg" id="consult-msg" role="status" aria-live="polite"></p>
+      <button class="btn full" type="submit" id="consult-go" data-en="Send on WhatsApp">ابعت على واتساب</button>
+    </form>
+  </div>
+</div>
+
 <!-- ===== lightbox ===== -->
 <div class="modal lightbox" id="lightbox" hidden>
   <button class="modal-x" type="button" data-close aria-label="close">✕</button>
   <img id="lightbox-img" alt="">
 </div>
 
-<script src="/config.js?v=6"></script>
-<script src="/app.js?v=6"></script>
+<script src="/config.js?v=7"></script>
+<script src="/app.js?v=7"></script>
 </body>
 </html>

@@ -239,6 +239,7 @@
     if (data.method) details.push('طريقة الدفع: ' + data.method);
     if (data.goal) details.push('الهدف: ' + data.goal);
     if (data.message) details.push('ملاحظات: ' + data.message);
+    if (data.question) details.push('السؤال: ' + data.question);
     var body = new URLSearchParams();
     body.append(e.type, data.type || '');
     body.append(e.name, data.name || '');
@@ -320,6 +321,75 @@
     form.addEventListener('submit', function (e) { e.preventDefault(); });
   }
 
+  /* ---------------- free consultation ---------------- */
+  function consultFlow() {
+    var m = $('#consult');
+    if (!m) return;
+    var form = $('#consult-form');
+    var out = $('#consult-msg');
+    var btn = $('#consult-go');
+
+    function reset() {
+      form.reset();
+      out.className = 'msg';
+      out.textContent = '';
+      if (btn) {
+        btn.type = 'submit';
+        btn.disabled = false;
+        btn.onclick = null;
+        btn.textContent = lang === 'en' ? 'Send on WhatsApp' : 'ابعت على واتساب';
+      }
+    }
+
+    $$('[data-consult]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        reset();
+        openModal(m);
+        var f = form.elements['name'];
+        if (f) setTimeout(function () { try { f.focus(); } catch (err) {} }, 60);
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var en = lang === 'en';
+      var name = form.elements['name'].value.trim();
+      var wa = form.elements['whatsapp'].value.trim();
+      var q = form.elements['question'].value.trim();
+      function say(t, cls) { out.className = 'msg ' + (cls || 'ok'); out.textContent = t; }
+
+      if (name.length < 3) return say(en ? 'Enter your full name.' : 'اكتب اسمك الكامل.', 'err');
+      if (digits(wa).length < 8) return say(en ? 'Enter a valid WhatsApp number.' : 'اكتب رقم واتساب صحيح.', 'err');
+      if (q.length < 3) return say(en ? 'Write the question you want to ask.' : 'اكتب السؤال اللي عايز تسأل عنه.', 'err');
+
+      var msg = en
+        ? 'Hi Next Phase, I want to book a free consultation.\nName: ' + name + '\nWhatsApp: ' + wa + '\nMy question: ' + q
+        : 'أهلاً نيكست فيز، عايز أحجز استشارة مجانية.\nالاسم: ' + name + '\nرقم الواتساب: ' + wa + '\nسؤالي: ' + q;
+
+      // open WhatsApp inside the click gesture so popup blockers allow it
+      window.open(waHref(msg), '_blank');
+
+      postLead({
+        type: 'استشارة مجانية — من الموقع',
+        name: name,
+        whatsapp: wa,
+        program: 'استشارة مجانية',
+        question: q
+      });
+
+      say(en
+        ? 'Saved. WhatsApp should be open with your message — just tap send. If it did not open, use the button below.'
+        : 'اتسجل. واتساب المفروض يكون فتح برسالتك — بس تدوس إرسال. لو مفتحش، استخدم الزرار اللي تحت.');
+
+      if (btn) {
+        btn.type = 'button';
+        btn.textContent = en ? 'Open WhatsApp again' : 'افتح واتساب تاني';
+        btn.onclick = function (ev) { ev.preventDefault(); window.open(waHref(msg), '_blank'); };
+      }
+    });
+  }
+
   /* ---------------- apply form ---------------- */
   function applyForm() {
     var form = $('#apply-form');
@@ -391,7 +461,7 @@
     buildGallery('#gal-results', (CFG.media || {}).results, '[قبل / بعد]', '[Before / after]', 'results');
     buildGallery('#gal-feedback', (CFG.media || {}).feedback, '[رسالة من عميل]', '[Client message]', 'shots');
 
-    chrome(); payFlow(); applyForm(); intro(); countUp(); reveal();
+    chrome(); payFlow(); consultFlow(); applyForm(); intro(); countUp(); reveal();
 
     // package buttons → policy gate → payment modal
     $$('[data-pkg]').forEach(function (b) {
