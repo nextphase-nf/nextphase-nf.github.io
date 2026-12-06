@@ -292,6 +292,11 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
 .tier-name{position:relative;z-index:2;margin:0;font-size:1.3rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;line-height:1.1;
   background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 1px 0 rgba(0,0,0,.85))}
+.tier-meta{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;margin:7px 0 0}
+.tier-meta .tier-dur{margin:0}
+.tier-tag{margin:0;padding:2px 9px;border-radius:99px;line-height:1.55;
+  font-size:10.5px;font-weight:800;color:#cfd6dc;background:rgba(214,231,240,.06);
+  border:1px solid rgba(214,231,240,.28);letter-spacing:0;white-space:nowrap}
 .tier-dur{position:relative;z-index:2;margin:7px 0 0;font-size:13.5px;font-weight:700;color:var(--muted)}
 .tier-price{position:relative;z-index:2;display:flex;align-items:baseline;gap:5px;justify-content:center;margin:14px 0 16px;
   font-size:2rem;font-weight:900;color:#fff;line-height:1}
@@ -349,6 +354,8 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
   .tier-card .o-br{bottom:5px;right:5px}
   .tier-name{font-size:.98rem;letter-spacing:.11em}
   .tier-dur{font-size:12.5px}
+  .tier-meta{gap:5px;margin-top:6px}
+  .tier-tag{font-size:9px;padding:2px 7px}
   .tier-body{padding:14px 10px 14px}
   .tier-body .badge{font-size:10.5px;letter-spacing:normal;padding:6px 6px}
   .tier-card.pop .tier-body{padding-top:38px}
