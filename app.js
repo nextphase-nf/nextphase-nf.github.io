@@ -142,6 +142,34 @@
   }
 
   /* ---------------- galleries ---------------- */
+  function buildPeople(sel, list) {
+    var box = $(sel);
+    if (!box) return;
+    box.innerHTML = '';
+    (list || []).forEach(function (p) {
+      var card = document.createElement('figure');
+      card.className = 'tile person';
+      var lb = lang === 'en' ? ['Before', 'After'] : ['قبل', 'بعد'];
+      var inner = '<div class="person-head">' + p.name + '</div><div class="person-pairs">';
+      (p.pairs || []).forEach(function (pr, i) {
+        inner += '<div class="pair-block"><div class="ang">' + (lang === 'en' ? (pr.angEn || pr.ang) : pr.ang) + '</div>' +
+          '<div class="pair-imgs">' +
+          '<button type="button" class="ph1" data-i="' + i + '"><img src="' + pr.before + '" alt="" loading="lazy"><span>' + lb[0] + '</span></button>' +
+          '<button type="button" class="ph2" data-i="' + i + '"><img src="' + pr.after + '" alt="" loading="lazy"><span>' + lb[1] + '</span></button>' +
+          '</div></div>';
+      });
+      inner += '</div>' + (p.note ? '<div class="person-note">' + p.note + '</div>' : '');
+      card.innerHTML = inner;
+      card.querySelectorAll('.ph1').forEach(function (b) {
+        b.addEventListener('click', function () { openLightbox(p.pairs[+b.dataset.i].before); });
+      });
+      card.querySelectorAll('.ph2').forEach(function (b) {
+        b.addEventListener('click', function () { openLightbox(p.pairs[+b.dataset.i].after); });
+      });
+      box.appendChild(card);
+    });
+  }
+
   function buildGallery(sel, list, labelAr, labelEn, kind) {
     var box = $(sel);
     if (!box) return;
@@ -519,11 +547,11 @@
       try { localStorage.setItem('nf_lang', lang); } catch (e) {}
       applyLang();
       fillConfig();
-      buildGallery('#gal-results', (CFG.media || {}).results, '[قبل / بعد]', '[Before / after]', 'results');
+      buildPeople('#gal-results', (CFG.media || {}).people);
       buildGallery('#gal-feedback', (CFG.media || {}).feedback, '[رسالة من عميل]', '[Client message]', 'shots');
     });
 
-    buildGallery('#gal-results', (CFG.media || {}).results, '[قبل / بعد]', '[Before / after]', 'results');
+    buildPeople('#gal-results', (CFG.media || {}).people);
     buildGallery('#gal-feedback', (CFG.media || {}).feedback, '[رسالة من عميل]', '[Client message]', 'shots');
 
     chrome(); payFlow(); consultFlow(); applyForm(); intro(); countUp(); reveal();
