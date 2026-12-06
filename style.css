@@ -224,3 +224,140 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
   .rv{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* packages — five rank cards, ornate metal frames drawn in-house */
+.tiers{grid-template-columns:repeat(5,1fr);gap:24px;align-items:stretch}
+.tier-card{position:relative;padding:12px;background:none;border-radius:0;box-shadow:none;
+  filter:drop-shadow(0 26px 46px rgba(0,0,0,.72));transition:transform .25s,filter .25s}
+.tier-card:hover{transform:translateY(-5px);filter:drop-shadow(0 32px 54px rgba(0,0,0,.82))}
+
+/* frame: chamfered plate — bright outer edge, thick metal band, dark inner line */
+.tier-card .frame{position:absolute;inset:0;z-index:1;
+  clip-path:polygon(30px 0,calc(100% - 30px) 0,100% 30px,100% calc(100% - 30px),calc(100% - 30px) 100%,30px 100%,0 calc(100% - 30px),0 30px);
+  background:linear-gradient(150deg,#f4f7fa 0%,#b9bfc7 18%,#7c828a 40%,#e9eef3 58%,#8d939b 78%,#dfe4e9 100%)}
+.tier-card .frame::before{content:"";position:absolute;inset:1.5px;background:var(--metal);
+  clip-path:polygon(29px 0,calc(100% - 29px) 0,100% 29px,100% calc(100% - 29px),calc(100% - 29px) 100%,29px 100%,0 calc(100% - 29px),0 29px)}
+.tier-card .frame::after{content:"";position:absolute;inset:11px;background:#08080a;
+  clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 24px,100% calc(100% - 24px),calc(100% - 24px) 100%,24px 100%,0 calc(100% - 24px),0 24px)}
+.tier-card .frame i{position:absolute;inset:1.5px;display:block;mix-blend-mode:overlay;opacity:.85;
+  clip-path:polygon(29px 0,calc(100% - 29px) 0,100% 29px,100% calc(100% - 29px),calc(100% - 29px) 100%,29px 100%,0 calc(100% - 29px),0 29px);
+  background:
+    repeating-linear-gradient(112deg,rgba(255,255,255,.5) 0 1px,rgba(255,255,255,0) 1px 5px),
+    linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 26%,rgba(0,0,0,.42) 62%,rgba(255,255,255,.34) 100%)}
+
+.tier-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);
+  clip-path:polygon(23px 0,calc(100% - 23px) 0,100% 23px,100% calc(100% - 23px),calc(100% - 23px) 100%,23px 100%,0 calc(100% - 23px),0 23px)}
+
+/* photo slot: a designed dark plate, no label text */
+.tier-card .shot{position:relative;height:150px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08);
+  background:radial-gradient(120% 130% at 50% -12%,rgba(34,160,107,.30),transparent 62%),linear-gradient(180deg,#15151a,#0d0d10)}
+.tier-card .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.tier-card .shot::before{content:"";position:absolute;inset:0;z-index:1;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 1px,rgba(255,255,255,0) 1px 9px)}
+.tier-card .shot::after{content:"";position:absolute;inset:0;z-index:2;
+  background:radial-gradient(110% 90% at 50% 45%,transparent 42%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(10,10,11,.34),rgba(10,10,11,0) 42%,rgba(10,10,11,.78) 100%)}
+
+/* crest: mounted on the frame edge, half outside the plate */
+.tier-card .crest{position:absolute;z-index:5;top:-34px;left:50%;transform:translateX(-50%);
+  width:86px;height:96px;background:var(--metal);display:grid;place-items:center;
+  clip-path:polygon(50% 0,100% 14%,100% 64%,50% 100%,0 64%,0 14%);filter:drop-shadow(0 10px 18px rgba(0,0,0,.85))}
+.tier-card .crest::before{content:"";position:absolute;inset:6px;clip-path:inherit;
+  background:linear-gradient(180deg,#16161b,#09090b 55%,#121217)}
+.tier-card .crest::after{content:"";position:absolute;inset:6px;clip-path:inherit;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -14px 20px rgba(0,0,0,.7)}
+.tier-card .crest span{position:relative;z-index:2;font-size:26px;line-height:1;color:#eef3f7;
+  text-shadow:0 0 16px rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.95)}
+
+/* winged side pieces sweeping out from the crest */
+.tier-card .wing{position:absolute;z-index:4;top:-11px;width:56px;height:56px;pointer-events:none;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.85))}
+.tier-card .w-l{left:calc(50% - 82px)}
+.tier-card .w-r{right:calc(50% - 82px);transform:scaleX(-1)}
+.tier-card .wing i{position:absolute;display:block;background:var(--metal);
+  clip-path:polygon(0 50%,100% 6%,58% 50%,100% 94%)}
+.tier-card .wing i:nth-child(1){left:10px;top:0;width:42px;height:14px;transform:rotate(-27deg)}
+.tier-card .wing i:nth-child(2){left:1px;top:12px;width:48px;height:15px;transform:rotate(-9deg)}
+.tier-card .wing i:nth-child(3){left:1px;top:25px;width:48px;height:15px;transform:rotate(9deg)}
+.tier-card .wing i:nth-child(4){left:10px;top:36px;width:42px;height:14px;transform:rotate(27deg)}
+
+/* corner studs sitting on each chamfer */
+.tier-card .orn{position:absolute;z-index:4;width:11px;height:11px;background:var(--metal);transform:rotate(45deg);
+  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 10px rgba(0,0,0,.6)}
+.tier-card .o-tl{top:8px;left:8px}
+.tier-card .o-tr{top:8px;right:8px}
+.tier-card .o-bl{bottom:8px;left:8px}
+.tier-card .o-br{bottom:8px;right:8px}
+
+.tier-body{position:relative;padding:18px 14px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;flex:1}
+.tier-name{position:relative;z-index:2;margin:0;font-size:1.3rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;line-height:1.1;
+  background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.85))}
+.tier-dur{position:relative;z-index:2;margin:7px 0 0;font-size:13.5px;font-weight:700;color:var(--muted)}
+.tier-price{position:relative;z-index:2;display:flex;align-items:baseline;gap:5px;justify-content:center;margin:14px 0 16px;
+  font-size:2rem;font-weight:900;color:#fff;line-height:1}
+.tier-price .cur{font-size:.68rem;color:var(--muted);font-weight:700;letter-spacing:.08em}
+.tier-card .btn{position:relative;z-index:2;font-size:14px;padding:12px 8px;margin-top:auto}
+.tier-card.pop .tier-body{padding-top:46px}
+.tier-body .badge{position:absolute;z-index:6;top:0;left:0;right:0;transform:none;display:block;white-space:nowrap;
+  margin:0;padding:7px 10px;border-radius:0;font-size:11.5px;letter-spacing:normal;font-weight:900;color:#dbfcff;
+  background:linear-gradient(90deg,rgba(157,240,251,.10),rgba(157,240,251,.28),rgba(157,240,251,.10));
+  border-top:1px solid rgba(157,240,251,.5);border-bottom:1px solid rgba(157,240,251,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+
+/* rank metals — our own frames, no crests or emblems from any game */
+.rank-silver{--metal:linear-gradient(150deg,#5c6068 0%,#dfe3e8 13%,#868c94 29%,#f2f4f7 45%,#6f757d 61%,#cdd2d8 77%,#7a8088 91%,#c3c8ce 100%)}
+.rank-gold{--metal:linear-gradient(150deg,#7a5c12 0%,#f6dc8c 13%,#b8912b 29%,#fff0b8 45%,#9c7a20 61%,#f3d886 77%,#8f6f1a 91%,#e8c96e 100%)}
+.rank-platinum{--metal:linear-gradient(150deg,#4e6d80 0%,#eaf9ff 13%,#86a6b8 29%,#ffffff 45%,#5d8095 61%,#d5effb 77%,#7597aa 91%,#e2f5fd 100%)}
+.rank-master{--metal:linear-gradient(150deg,#3d2463 0%,#c9a6f5 13%,#5a3b8c 29%,#e3ccff 45%,#452a70 61%,#b491ea 77%,#4e2f7d 91%,#a37ddd 100%)}
+.rank-challenger{--metal:linear-gradient(150deg,#14414d 0%,#a9f2fd 13%,#2f7f8f 29%,#d8fbff 45%,#1f5f70 61%,#8fe6f5 77%,#276f7f 91%,#b6f4ff 100%)}
+
+.tier-card.pop{filter:drop-shadow(0 30px 60px rgba(0,0,0,.82)) drop-shadow(0 0 28px rgba(157,240,251,.30))}
+.tier-card.pop::before{content:"";position:absolute;inset:-18px;z-index:0;pointer-events:none;
+  background:radial-gradient(58% 52% at 50% 4%,rgba(157,240,251,.22),transparent 72%)}
+.tier-card.pop .crest{width:96px;height:106px;top:-38px}
+.tier-card.pop .crest span{font-size:29px}
+.tier-card.pop .w-l{left:calc(50% - 92px)}
+.tier-card.pop .w-r{right:calc(50% - 92px)}
+
+.pkg-inc{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin:30px 0 0;padding:0}
+.pkg-inc li{position:relative;padding-inline-start:24px;color:#c9c9d0;font-size:15px}
+.pkg-inc li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:13px;height:7px;border-inline-start:2px solid var(--green-2);border-bottom:2px solid var(--green-2);transform:rotate(-45deg)}
+.payline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:18px 0 0;color:var(--muted);font-size:14.5px}
+.payline .pl-k{font-size:11px;letter-spacing:.2em;font-weight:900;color:var(--green-2);border:1px solid rgba(34,160,107,.4);border-radius:6px;padding:4px 9px}
+.pkg-free{margin:26px 0 0;padding:20px 24px;border:1px solid var(--line);border-radius:var(--r);background:rgba(34,160,107,.05);display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap}
+.pkg-free b{display:block;font-size:1.02rem}
+.pkg-free span{color:var(--muted);font-size:14.5px}
+
+@media (max-width:1080px){.tiers{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){
+  .tiers{grid-template-columns:repeat(2,1fr);gap:44px 18px;margin-top:26px}
+  .tier-card{padding:8px}
+  .tier-card .frame{clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px),0 20px)}
+  .tier-card .frame::before{inset:1.2px;clip-path:polygon(19px 0,calc(100% - 19px) 0,100% 19px,100% calc(100% - 19px),calc(100% - 19px) 100%,19px 100%,0 calc(100% - 19px),0 19px)}
+  .tier-card .frame::after{inset:7px;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+  .tier-card .frame i{inset:1.2px;clip-path:polygon(19px 0,calc(100% - 19px) 0,100% 19px,100% calc(100% - 19px),calc(100% - 19px) 100%,19px 100%,0 calc(100% - 19px),0 19px)}
+  .tier-in{clip-path:polygon(15px 0,calc(100% - 15px) 0,100% 15px,100% calc(100% - 15px),calc(100% - 15px) 100%,15px 100%,0 calc(100% - 15px),0 15px)}
+  .tier-card .shot{height:120px}
+  .tier-card .crest{width:62px;height:70px;top:-25px}
+  .tier-card .crest span{font-size:19px}
+  .tier-card .crest::before{inset:4px}
+  .tier-card .wing{display:none}
+  .tier-card .orn{width:8px;height:8px}
+  .tier-card .o-tl{top:5px;left:5px}
+  .tier-card .o-tr{top:5px;right:5px}
+  .tier-card .o-bl{bottom:5px;left:5px}
+  .tier-card .o-br{bottom:5px;right:5px}
+  .tier-name{font-size:.98rem;letter-spacing:.11em}
+  .tier-dur{font-size:12.5px}
+  .tier-body{padding:14px 10px 14px}
+  .tier-body .badge{font-size:10.5px;letter-spacing:normal;padding:6px 6px}
+  .tier-card.pop .tier-body{padding-top:38px}
+  .tier-price{font-size:1.65rem;margin:12px 0 14px}
+  .tier-card .btn{font-size:13px;padding:11px 6px}
+  .tier-card:last-child{grid-column:1/-1}
+  .tier-card.pop{margin-top:10px}
+  .tier-card.pop .crest{width:72px;height:80px;top:-29px}
+  .tier-card.pop .crest span{font-size:22px}
+  .pkg-free{flex-direction:column;align-items:stretch;text-align:center}
+  .pkg-free .btn{width:100%}
+}

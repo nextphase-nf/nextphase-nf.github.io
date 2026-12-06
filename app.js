@@ -288,10 +288,14 @@
   function closeModal(el) { el.hidden = true; if (!$$('.modal:not([hidden])').length) document.body.classList.remove('modal-open'); }
 
   var PKG = {
-    challenge: { ar: 'تحدي الـ90 يوم', en: 'The 90-day challenge', priceKey: 'challenge' },
-    plan: { ar: 'خطة تدريب', en: 'Training plan', priceKey: 'plan' }
+    m1: { ar: 'Silver — شهر', en: 'Silver — 1 month', priceKey: 'm1' },
+    m2: { ar: 'Gold — شهرين', en: 'Gold — 2 months', priceKey: 'm2' },
+    m3: { ar: 'Platinum — 3 شهور', en: 'Platinum — 3 months', priceKey: 'm3' },
+    m6: { ar: 'Master — 6 شهور', en: 'Master — 6 months', priceKey: 'm6' },
+    m12: { ar: 'Challenger — 12 شهر', en: 'Challenger — 12 months', priceKey: 'm12' }
   };
   var pendingPkg = null;
+  var currentPkgKey = null;
 
   function openPolicy(pkg) {
     pendingPkg = pkg || null;
@@ -305,10 +309,11 @@
 
   function openPay(key) {
     var p = PKG[key]; if (!p) return;
+    currentPkgKey = key;
     $('#pay-title').textContent = lang === 'en' ? p.en : p.ar;
     var price = (CFG.prices || {})[p.priceKey];
     var pe = $('#pay-price');
-    pe.innerHTML = price ? price : '<span>' + (lang === 'en' ? '[price to be set]' : '[السعر يتحدد]') + '</span>';
+    pe.innerHTML = price ? (price + ' ' + (lang === 'en' ? 'EGP' : 'جنيه')) : '<span>' + (lang === 'en' ? '[price to be set]' : '[السعر يتحدد]') + '</span>';
     $('#pay-program').value = p.ar;
     $('#pay-msg').textContent = '';
     $('#pay-msg').className = 'msg';
@@ -365,7 +370,7 @@
         msg.className = 'msg'; msg.textContent = '';
 
         var program = $('#pay-program').value;
-        var price = (CFG.prices || {})[PKG.challenge.ar === program ? 'challenge' : 'plan'] || '';
+        var price = (CFG.prices || {})[currentPkgKey] || '';
         postLead({
           type: 'طلب دفع — من الموقع',
           name: name,
