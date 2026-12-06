@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=31">
+<link rel="stylesheet" href="/style.css?v=32">
 <link rel="stylesheet" href="/components.css?v=31">
 </head>
 <body>
@@ -336,6 +336,86 @@
     <h2><span data-en="Calorie">حاسبة</span> <em data-en="calculator">السعرات</em></h2>
     <p class="sub" data-en="Two tools: the calories in your food, and the calories your body needs each day.">أداتين: سعرات الأكل اللي بتاكله، واحتياج جسمك في اليوم.</p>
 
+    <div class="calc-gate" id="calc-gate">
+      <h3 data-en="One step before the calculator">خطوة واحدة قبل الحاسبة</h3>
+      <p data-en="Leave your details and the calculator opens right away. We only use them to follow up with you.">سيب بياناتك والحاسبة تفتح على طول. بنستخدمها للمتابعة معاك بس.</p>
+      <form id="gate-form" novalidate>
+        <div class="calc-fields">
+          <label class="calc-f"><span data-en="Name">الاسم</span><input id="g-name" type="text" autocomplete="name" required></label>
+          <label class="calc-f"><span data-en="Mobile / WhatsApp">الموبايل / واتساب</span><input id="g-phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx"></label>
+          <label class="calc-f"><span data-en="Country">البلد</span>
+            <select id="g-country" name="country" required>
+              <option value="مصر" selected data-en="Egypt">مصر</option>
+              <option value="السعودية" data-en="Saudi Arabia">السعودية</option>
+              <option value="الإمارات" data-en="United Arab Emirates">الإمارات</option>
+              <option value="الكويت" data-en="Kuwait">الكويت</option>
+              <option value="قطر" data-en="Qatar">قطر</option>
+              <option value="البحرين" data-en="Bahrain">البحرين</option>
+              <option value="عُمان" data-en="Oman">عُمان</option>
+              <option value="الأردن" data-en="Jordan">الأردن</option>
+              <option value="لبنان" data-en="Lebanon">لبنان</option>
+              <option value="العراق" data-en="Iraq">العراق</option>
+              <option value="سوريا" data-en="Syria">سوريا</option>
+              <option value="فلسطين" data-en="Palestine">فلسطين</option>
+              <option value="اليمن" data-en="Yemen">اليمن</option>
+              <option value="السودان" data-en="Sudan">السودان</option>
+              <option value="ليبيا" data-en="Libya">ليبيا</option>
+              <option value="تونس" data-en="Tunisia">تونس</option>
+              <option value="الجزائر" data-en="Algeria">الجزائر</option>
+              <option value="المغرب" data-en="Morocco">المغرب</option>
+              <option value="موريتانيا" data-en="Mauritania">موريتانيا</option>
+              <option value="الصومال" data-en="Somalia">الصومال</option>
+              <option value="جيبوتي" data-en="Djibouti">جيبوتي</option>
+              <option value="جزر القمر" data-en="Comoros">جزر القمر</option>
+              <option value="تركيا" data-en="Turkey">تركيا</option>
+              <option value="ألمانيا" data-en="Germany">ألمانيا</option>
+              <option value="فرنسا" data-en="France">فرنسا</option>
+              <option value="إيطاليا" data-en="Italy">إيطاليا</option>
+              <option value="إسبانيا" data-en="Spain">إسبانيا</option>
+              <option value="البرتغال" data-en="Portugal">البرتغال</option>
+              <option value="هولندا" data-en="Netherlands">هولندا</option>
+              <option value="بلجيكا" data-en="Belgium">بلجيكا</option>
+              <option value="سويسرا" data-en="Switzerland">سويسرا</option>
+              <option value="النمسا" data-en="Austria">النمسا</option>
+              <option value="السويد" data-en="Sweden">السويد</option>
+              <option value="النرويج" data-en="Norway">النرويج</option>
+              <option value="الدنمارك" data-en="Denmark">الدنمارك</option>
+              <option value="فنلندا" data-en="Finland">فنلندا</option>
+              <option value="بريطانيا" data-en="United Kingdom">بريطانيا</option>
+              <option value="أيرلندا" data-en="Ireland">أيرلندا</option>
+              <option value="اليونان" data-en="Greece">اليونان</option>
+              <option value="قبرص" data-en="Cyprus">قبرص</option>
+              <option value="روسيا" data-en="Russia">روسيا</option>
+              <option value="أوكرانيا" data-en="Ukraine">أوكرانيا</option>
+              <option value="أمريكا" data-en="United States">أمريكا</option>
+              <option value="كندا" data-en="Canada">كندا</option>
+              <option value="المكسيك" data-en="Mexico">المكسيك</option>
+              <option value="البرازيل" data-en="Brazil">البرازيل</option>
+              <option value="الأرجنتين" data-en="Argentina">الأرجنتين</option>
+              <option value="أستراليا" data-en="Australia">أستراليا</option>
+              <option value="نيوزيلندا" data-en="New Zealand">نيوزيلندا</option>
+              <option value="ماليزيا" data-en="Malaysia">ماليزيا</option>
+              <option value="إندونيسيا" data-en="Indonesia">إندونيسيا</option>
+              <option value="باكستان" data-en="Pakistan">باكستان</option>
+              <option value="الهند" data-en="India">الهند</option>
+              <option value="بنجلاديش" data-en="Bangladesh">بنجلاديش</option>
+              <option value="الفلبين" data-en="Philippines">الفلبين</option>
+              <option value="الصين" data-en="China">الصين</option>
+              <option value="اليابان" data-en="Japan">اليابان</option>
+              <option value="كوريا الجنوبية" data-en="South Korea">كوريا الجنوبية</option>
+              <option value="نيجيريا" data-en="Nigeria">نيجيريا</option>
+              <option value="كينيا" data-en="Kenya">كينيا</option>
+              <option value="إثيوبيا" data-en="Ethiopia">إثيوبيا</option>
+              <option value="جنوب أفريقيا" data-en="South Africa">جنوب أفريقيا</option>
+              <option value="بلد تاني" data-en="Other">بلد تاني</option>
+            </select></label>
+          <label class="calc-f"><span data-en="Email">الإيميل</span><input id="g-email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        </div>
+        <button class="btn full calc-go" type="submit" data-en="Open the calculator">افتح الحاسبة</button>
+        <p class="calc-msg" id="gate-msg" role="status"></p>
+      </form>
+    </div>
+
     <div class="calc-tabs" role="tablist">
       <button class="calc-tab on" id="tab-food" type="button" role="tab" aria-selected="true" aria-controls="panel-food" data-en="Food calculator">حاسبة الأكل</button>
       <button class="calc-tab" id="tab-need" type="button" role="tab" aria-selected="false" aria-controls="panel-need" data-en="Daily needs">احتياجك اليومي</button>
@@ -379,6 +459,7 @@
           <div class="calc-card"><span data-en="Maintenance">سعرات الثبات</span><b id="n-keep">—</b></div>
           <div class="calc-card go"><span id="n-goal-label" data-en="Your target">هدفك</span><b id="n-target">—</b></div>
         </div>
+        <a class="btn full calc-wa" id="calc-wa" href="#" target="_blank" rel="noopener" hidden data-en="Send your result on WhatsApp">ابعت نتيجتك على واتساب</a>
         <p class="calc-msg" id="n-msg" role="status"></p>
         <p class="calc-note" data-en="Mifflin-St Jeor equation with the standard activity factors. This is an estimate, not a prescription — the coach adjusts it with you.">معادلة Mifflin-St Jeor مع معاملات النشاط المعروفة. ده تقدير مش وصفة — الكوتش بيظبطه معاك.</p>
       </div>
@@ -510,6 +591,74 @@
       <label class="field">
         <span data-en="WhatsApp number">رقم الواتساب</span>
         <input type="tel" name="whatsapp" required autocomplete="tel" inputmode="tel" data-ph-ar="+20 1X XXX XXXX" data-ph-en="+20 1X XXX XXXX">
+      </label>
+      <label class="field">
+        <span data-en="Country">البلد</span>
+        <select name="country" required>
+        <option value="مصر" selected data-en="Egypt">مصر</option>
+        <option value="السعودية" data-en="Saudi Arabia">السعودية</option>
+        <option value="الإمارات" data-en="United Arab Emirates">الإمارات</option>
+        <option value="الكويت" data-en="Kuwait">الكويت</option>
+        <option value="قطر" data-en="Qatar">قطر</option>
+        <option value="البحرين" data-en="Bahrain">البحرين</option>
+        <option value="عُمان" data-en="Oman">عُمان</option>
+        <option value="الأردن" data-en="Jordan">الأردن</option>
+        <option value="لبنان" data-en="Lebanon">لبنان</option>
+        <option value="العراق" data-en="Iraq">العراق</option>
+        <option value="سوريا" data-en="Syria">سوريا</option>
+        <option value="فلسطين" data-en="Palestine">فلسطين</option>
+        <option value="اليمن" data-en="Yemen">اليمن</option>
+        <option value="السودان" data-en="Sudan">السودان</option>
+        <option value="ليبيا" data-en="Libya">ليبيا</option>
+        <option value="تونس" data-en="Tunisia">تونس</option>
+        <option value="الجزائر" data-en="Algeria">الجزائر</option>
+        <option value="المغرب" data-en="Morocco">المغرب</option>
+        <option value="موريتانيا" data-en="Mauritania">موريتانيا</option>
+        <option value="الصومال" data-en="Somalia">الصومال</option>
+        <option value="جيبوتي" data-en="Djibouti">جيبوتي</option>
+        <option value="جزر القمر" data-en="Comoros">جزر القمر</option>
+        <option value="تركيا" data-en="Turkey">تركيا</option>
+        <option value="ألمانيا" data-en="Germany">ألمانيا</option>
+        <option value="فرنسا" data-en="France">فرنسا</option>
+        <option value="إيطاليا" data-en="Italy">إيطاليا</option>
+        <option value="إسبانيا" data-en="Spain">إسبانيا</option>
+        <option value="البرتغال" data-en="Portugal">البرتغال</option>
+        <option value="هولندا" data-en="Netherlands">هولندا</option>
+        <option value="بلجيكا" data-en="Belgium">بلجيكا</option>
+        <option value="سويسرا" data-en="Switzerland">سويسرا</option>
+        <option value="النمسا" data-en="Austria">النمسا</option>
+        <option value="السويد" data-en="Sweden">السويد</option>
+        <option value="النرويج" data-en="Norway">النرويج</option>
+        <option value="الدنمارك" data-en="Denmark">الدنمارك</option>
+        <option value="فنلندا" data-en="Finland">فنلندا</option>
+        <option value="بريطانيا" data-en="United Kingdom">بريطانيا</option>
+        <option value="أيرلندا" data-en="Ireland">أيرلندا</option>
+        <option value="اليونان" data-en="Greece">اليونان</option>
+        <option value="قبرص" data-en="Cyprus">قبرص</option>
+        <option value="روسيا" data-en="Russia">روسيا</option>
+        <option value="أوكرانيا" data-en="Ukraine">أوكرانيا</option>
+        <option value="أمريكا" data-en="United States">أمريكا</option>
+        <option value="كندا" data-en="Canada">كندا</option>
+        <option value="المكسيك" data-en="Mexico">المكسيك</option>
+        <option value="البرازيل" data-en="Brazil">البرازيل</option>
+        <option value="الأرجنتين" data-en="Argentina">الأرجنتين</option>
+        <option value="أستراليا" data-en="Australia">أستراليا</option>
+        <option value="نيوزيلندا" data-en="New Zealand">نيوزيلندا</option>
+        <option value="ماليزيا" data-en="Malaysia">ماليزيا</option>
+        <option value="إندونيسيا" data-en="Indonesia">إندونيسيا</option>
+        <option value="باكستان" data-en="Pakistan">باكستان</option>
+        <option value="الهند" data-en="India">الهند</option>
+        <option value="بنجلاديش" data-en="Bangladesh">بنجلاديش</option>
+        <option value="الفلبين" data-en="Philippines">الفلبين</option>
+        <option value="الصين" data-en="China">الصين</option>
+        <option value="اليابان" data-en="Japan">اليابان</option>
+        <option value="كوريا الجنوبية" data-en="South Korea">كوريا الجنوبية</option>
+        <option value="نيجيريا" data-en="Nigeria">نيجيريا</option>
+        <option value="كينيا" data-en="Kenya">كينيا</option>
+        <option value="إثيوبيا" data-en="Ethiopia">إثيوبيا</option>
+        <option value="جنوب أفريقيا" data-en="South Africa">جنوب أفريقيا</option>
+        <option value="بلد تاني" data-en="Other">بلد تاني</option>
+        </select>
       </label>
       <label class="field">
         <span data-en="Program">البرنامج</span>
@@ -669,6 +818,74 @@
         <span data-en="WhatsApp number">رقم الواتساب</span>
         <input type="tel" name="whatsapp" required autocomplete="tel" inputmode="tel">
       </label>
+      <label class="field">
+        <span data-en="Country">البلد</span>
+        <select name="country" required>
+          <option value="مصر" selected data-en="Egypt">مصر</option>
+          <option value="السعودية" data-en="Saudi Arabia">السعودية</option>
+          <option value="الإمارات" data-en="United Arab Emirates">الإمارات</option>
+          <option value="الكويت" data-en="Kuwait">الكويت</option>
+          <option value="قطر" data-en="Qatar">قطر</option>
+          <option value="البحرين" data-en="Bahrain">البحرين</option>
+          <option value="عُمان" data-en="Oman">عُمان</option>
+          <option value="الأردن" data-en="Jordan">الأردن</option>
+          <option value="لبنان" data-en="Lebanon">لبنان</option>
+          <option value="العراق" data-en="Iraq">العراق</option>
+          <option value="سوريا" data-en="Syria">سوريا</option>
+          <option value="فلسطين" data-en="Palestine">فلسطين</option>
+          <option value="اليمن" data-en="Yemen">اليمن</option>
+          <option value="السودان" data-en="Sudan">السودان</option>
+          <option value="ليبيا" data-en="Libya">ليبيا</option>
+          <option value="تونس" data-en="Tunisia">تونس</option>
+          <option value="الجزائر" data-en="Algeria">الجزائر</option>
+          <option value="المغرب" data-en="Morocco">المغرب</option>
+          <option value="موريتانيا" data-en="Mauritania">موريتانيا</option>
+          <option value="الصومال" data-en="Somalia">الصومال</option>
+          <option value="جيبوتي" data-en="Djibouti">جيبوتي</option>
+          <option value="جزر القمر" data-en="Comoros">جزر القمر</option>
+          <option value="تركيا" data-en="Turkey">تركيا</option>
+          <option value="ألمانيا" data-en="Germany">ألمانيا</option>
+          <option value="فرنسا" data-en="France">فرنسا</option>
+          <option value="إيطاليا" data-en="Italy">إيطاليا</option>
+          <option value="إسبانيا" data-en="Spain">إسبانيا</option>
+          <option value="البرتغال" data-en="Portugal">البرتغال</option>
+          <option value="هولندا" data-en="Netherlands">هولندا</option>
+          <option value="بلجيكا" data-en="Belgium">بلجيكا</option>
+          <option value="سويسرا" data-en="Switzerland">سويسرا</option>
+          <option value="النمسا" data-en="Austria">النمسا</option>
+          <option value="السويد" data-en="Sweden">السويد</option>
+          <option value="النرويج" data-en="Norway">النرويج</option>
+          <option value="الدنمارك" data-en="Denmark">الدنمارك</option>
+          <option value="فنلندا" data-en="Finland">فنلندا</option>
+          <option value="بريطانيا" data-en="United Kingdom">بريطانيا</option>
+          <option value="أيرلندا" data-en="Ireland">أيرلندا</option>
+          <option value="اليونان" data-en="Greece">اليونان</option>
+          <option value="قبرص" data-en="Cyprus">قبرص</option>
+          <option value="روسيا" data-en="Russia">روسيا</option>
+          <option value="أوكرانيا" data-en="Ukraine">أوكرانيا</option>
+          <option value="أمريكا" data-en="United States">أمريكا</option>
+          <option value="كندا" data-en="Canada">كندا</option>
+          <option value="المكسيك" data-en="Mexico">المكسيك</option>
+          <option value="البرازيل" data-en="Brazil">البرازيل</option>
+          <option value="الأرجنتين" data-en="Argentina">الأرجنتين</option>
+          <option value="أستراليا" data-en="Australia">أستراليا</option>
+          <option value="نيوزيلندا" data-en="New Zealand">نيوزيلندا</option>
+          <option value="ماليزيا" data-en="Malaysia">ماليزيا</option>
+          <option value="إندونيسيا" data-en="Indonesia">إندونيسيا</option>
+          <option value="باكستان" data-en="Pakistan">باكستان</option>
+          <option value="الهند" data-en="India">الهند</option>
+          <option value="بنجلاديش" data-en="Bangladesh">بنجلاديش</option>
+          <option value="الفلبين" data-en="Philippines">الفلبين</option>
+          <option value="الصين" data-en="China">الصين</option>
+          <option value="اليابان" data-en="Japan">اليابان</option>
+          <option value="كوريا الجنوبية" data-en="South Korea">كوريا الجنوبية</option>
+          <option value="نيجيريا" data-en="Nigeria">نيجيريا</option>
+          <option value="كينيا" data-en="Kenya">كينيا</option>
+          <option value="إثيوبيا" data-en="Ethiopia">إثيوبيا</option>
+          <option value="جنوب أفريقيا" data-en="South Africa">جنوب أفريقيا</option>
+          <option value="بلد تاني" data-en="Other">بلد تاني</option>
+        </select>
+      </label>
 
       <p class="pay-label" data-en="Choose how you want to pay:">اختار طريقة الدفع:</p>
       <div class="pay-methods">
@@ -709,6 +926,74 @@
         <input type="tel" name="whatsapp" required autocomplete="tel" inputmode="tel">
       </label>
       <label class="field">
+        <span data-en="Country">البلد</span>
+        <select name="country" required>
+          <option value="مصر" selected data-en="Egypt">مصر</option>
+          <option value="السعودية" data-en="Saudi Arabia">السعودية</option>
+          <option value="الإمارات" data-en="United Arab Emirates">الإمارات</option>
+          <option value="الكويت" data-en="Kuwait">الكويت</option>
+          <option value="قطر" data-en="Qatar">قطر</option>
+          <option value="البحرين" data-en="Bahrain">البحرين</option>
+          <option value="عُمان" data-en="Oman">عُمان</option>
+          <option value="الأردن" data-en="Jordan">الأردن</option>
+          <option value="لبنان" data-en="Lebanon">لبنان</option>
+          <option value="العراق" data-en="Iraq">العراق</option>
+          <option value="سوريا" data-en="Syria">سوريا</option>
+          <option value="فلسطين" data-en="Palestine">فلسطين</option>
+          <option value="اليمن" data-en="Yemen">اليمن</option>
+          <option value="السودان" data-en="Sudan">السودان</option>
+          <option value="ليبيا" data-en="Libya">ليبيا</option>
+          <option value="تونس" data-en="Tunisia">تونس</option>
+          <option value="الجزائر" data-en="Algeria">الجزائر</option>
+          <option value="المغرب" data-en="Morocco">المغرب</option>
+          <option value="موريتانيا" data-en="Mauritania">موريتانيا</option>
+          <option value="الصومال" data-en="Somalia">الصومال</option>
+          <option value="جيبوتي" data-en="Djibouti">جيبوتي</option>
+          <option value="جزر القمر" data-en="Comoros">جزر القمر</option>
+          <option value="تركيا" data-en="Turkey">تركيا</option>
+          <option value="ألمانيا" data-en="Germany">ألمانيا</option>
+          <option value="فرنسا" data-en="France">فرنسا</option>
+          <option value="إيطاليا" data-en="Italy">إيطاليا</option>
+          <option value="إسبانيا" data-en="Spain">إسبانيا</option>
+          <option value="البرتغال" data-en="Portugal">البرتغال</option>
+          <option value="هولندا" data-en="Netherlands">هولندا</option>
+          <option value="بلجيكا" data-en="Belgium">بلجيكا</option>
+          <option value="سويسرا" data-en="Switzerland">سويسرا</option>
+          <option value="النمسا" data-en="Austria">النمسا</option>
+          <option value="السويد" data-en="Sweden">السويد</option>
+          <option value="النرويج" data-en="Norway">النرويج</option>
+          <option value="الدنمارك" data-en="Denmark">الدنمارك</option>
+          <option value="فنلندا" data-en="Finland">فنلندا</option>
+          <option value="بريطانيا" data-en="United Kingdom">بريطانيا</option>
+          <option value="أيرلندا" data-en="Ireland">أيرلندا</option>
+          <option value="اليونان" data-en="Greece">اليونان</option>
+          <option value="قبرص" data-en="Cyprus">قبرص</option>
+          <option value="روسيا" data-en="Russia">روسيا</option>
+          <option value="أوكرانيا" data-en="Ukraine">أوكرانيا</option>
+          <option value="أمريكا" data-en="United States">أمريكا</option>
+          <option value="كندا" data-en="Canada">كندا</option>
+          <option value="المكسيك" data-en="Mexico">المكسيك</option>
+          <option value="البرازيل" data-en="Brazil">البرازيل</option>
+          <option value="الأرجنتين" data-en="Argentina">الأرجنتين</option>
+          <option value="أستراليا" data-en="Australia">أستراليا</option>
+          <option value="نيوزيلندا" data-en="New Zealand">نيوزيلندا</option>
+          <option value="ماليزيا" data-en="Malaysia">ماليزيا</option>
+          <option value="إندونيسيا" data-en="Indonesia">إندونيسيا</option>
+          <option value="باكستان" data-en="Pakistan">باكستان</option>
+          <option value="الهند" data-en="India">الهند</option>
+          <option value="بنجلاديش" data-en="Bangladesh">بنجلاديش</option>
+          <option value="الفلبين" data-en="Philippines">الفلبين</option>
+          <option value="الصين" data-en="China">الصين</option>
+          <option value="اليابان" data-en="Japan">اليابان</option>
+          <option value="كوريا الجنوبية" data-en="South Korea">كوريا الجنوبية</option>
+          <option value="نيجيريا" data-en="Nigeria">نيجيريا</option>
+          <option value="كينيا" data-en="Kenya">كينيا</option>
+          <option value="إثيوبيا" data-en="Ethiopia">إثيوبيا</option>
+          <option value="جنوب أفريقيا" data-en="South Africa">جنوب أفريقيا</option>
+          <option value="بلد تاني" data-en="Other">بلد تاني</option>
+        </select>
+      </label>
+      <label class="field">
         <span data-en="What do you want to ask?">عايز تسأل عن إيه؟</span>
         <textarea name="question" rows="3" required placeholder=""></textarea>
       </label>
@@ -724,8 +1009,8 @@
   <img id="lightbox-img" alt="">
 </div>
 
-<script src="/config.js?v=31"></script>
-<script src="/calc.js?v=1"></script>
-<script src="/app.js?v=31"></script>
+<script src="/config.js?v=32"></script>
+<script src="/calc.js?v=2"></script>
+<script src="/app.js?v=32"></script>
 </body>
 </html>

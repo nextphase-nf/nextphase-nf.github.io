@@ -385,6 +385,16 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
 .calc-msg.err{color:#ff8f8f}
 @media (max-width:700px){.calc-fields{grid-template-columns:1fr}.calc-box{padding:16px}.calc-res{grid-template-columns:1fr}}
 
+
+/* calculator lead gate */
+.calc-gate{margin-top:22px;padding:24px;border:1px solid rgba(34,160,107,.35);border-radius:18px;background:rgba(34,160,107,.06);text-align:center}
+.calc-gate h3{margin:0 0 8px;font-size:1.12rem}
+.calc-gate>p{margin:0 0 18px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.calc-gate .calc-fields{text-align:start}
+.calc-wa{margin-top:14px;background:rgba(34,160,107,.14);border:1px solid rgba(34,160,107,.6);color:#eafff5}
+#calculator.gated .calc-tabs,#calculator.gated .calc-box{display:none}
+#calculator:not(.gated) .calc-gate{display:none}
+
 @media (max-width:1199px){.tiers{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){
   .tiers{grid-template-columns:repeat(2,1fr);gap:44px 18px;margin-top:26px}

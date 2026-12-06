@@ -59,6 +59,64 @@
       ? (goal === 'lose' ? 'To lose weight' : goal === 'gain' ? 'To gain weight' : 'To stay the same')
       : (goal === 'lose' ? 'للتخسيس' : goal === 'gain' ? 'للزيادة' : 'للثبات');
     res.hidden = false;
+    var goalAr = goal === 'lose' ? 'تخسيس' : goal === 'gain' ? 'زيادة' : 'ثبات';
+    var goalEn = goal === 'lose' ? 'lose weight' : goal === 'gain' ? 'gain weight' : 'stay the same';
+    window.NF_LAST_RESULT = { w: w, h: h, goalAr: goalAr, goalEn: goalEn, keep: Math.round(keep), target: Math.round(target) };
+    var waBtn = $('#calc-wa');
+    if (waBtn) {
+      var txt = en()
+        ? 'Hi Next Phase, I used the calculator on your site.\nWeight: ' + w + ' kg\nHeight: ' + h + ' cm\nGoal: ' + goalEn + '\nMaintenance: ' + Math.round(keep) + ' kcal\nTarget: ' + Math.round(target) + ' kcal\nI want to know which program fits me.'
+        : 'أهلاً نيكست فيز، حسبت احتياجي على الموقع.\nالوزن: ' + w + ' كجم\nالطول: ' + h + ' سم\nالهدف: ' + goalAr + '\nسعرات الثبات: ' + Math.round(keep) + '\nسعرات الهدف: ' + Math.round(target) + '\nعايز أعرف البرنامج المناسب ليا.';
+      waBtn.href = 'https://wa.me/' + (((window.NF || {}).whatsapp || '').replace(/[^0-9]/g, '')) + '?text=' + encodeURIComponent(txt);
+      waBtn.hidden = false;
+    }
+  }
+
+
+  function post(d) {
+    var L = (window.NF || {}).lead || {};
+    if (!L.formUrl || !L.entries) return;
+    var e = L.entries, body = new URLSearchParams();
+    body.append(e.type, d.type || '');
+    if (e.email) body.append(e.email, d.email || '');
+    body.append(e.name, d.name || '');
+    body.append(e.whatsapp, d.whatsapp || '');
+    if (e.country) body.append(e.country, d.country || '');
+    body.append(e.program, d.program || '');
+    body.append(e.details, d.details || '');
+    try {
+      fetch(L.formUrl, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      });
+    } catch (err) {}
+  }
+
+  function gate() {
+    var sec = document.getElementById('calculator');
+    var form = document.getElementById('gate-form');
+    if (!sec || !form) return;
+    var done = false;
+    try { done = localStorage.getItem('nf_calc_lead') === '1'; } catch (e) {}
+    if (done) { sec.classList.remove('gated'); return; }
+    sec.classList.add('gated');
+    var msg = document.getElementById('gate-msg');
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var n = document.getElementById('g-name').value.trim();
+      var p = document.getElementById('g-phone').value.replace(/[^0-9]/g, '');
+      var m = document.getElementById('g-email').value.trim();
+      function err(t) { msg.textContent = t; msg.className = 'calc-msg err'; }
+      if (n.length < 3) return err(en() ? 'Write your full name.' : 'اكتب اسمك الكامل.');
+      if (p.length < 10 || p.length > 15) return err(en() ? 'Write a valid mobile number.' : 'اكتب رقم موبايل صحيح.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) return err(en() ? 'Write a valid email.' : 'اكتب إيميل صحيح.');
+      msg.textContent = ''; msg.className = 'calc-msg';
+      var cy = document.getElementById('g-country');
+      post({ type: 'حاسبة السعرات — من الموقع', name: n, whatsapp: p, email: m, country: (cy && cy.value) || 'مصر', program: '', details: 'فتح الحاسبة' });
+      try { localStorage.setItem('nf_calc_lead', '1'); } catch (e) {}
+      sec.classList.remove('gated');
+    });
   }
 
   function tabs() {
@@ -76,6 +134,7 @@
   }
 
   function init() {
+    gate();
     tabs();
     var sel = $('#food-pick'), qty = $('#food-qty'), go = $('#n-go');
     if (sel) sel.addEventListener('change', update);

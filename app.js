@@ -337,6 +337,8 @@
     if (data.question) details.push('السؤال: ' + data.question);
     var body = new URLSearchParams();
     body.append(e.type, data.type || '');
+    if (e.email) body.append(e.email, data.email || '');
+    if (e.country) body.append(e.country, data.country || '');
     body.append(e.name, data.name || '');
     body.append(e.whatsapp, data.whatsapp || '');
     body.append(e.program, data.program || '');
@@ -364,6 +366,7 @@
         if (name.length < 3) { msg.className = 'msg err'; msg.textContent = lang === 'en' ? 'Enter your full name.' : 'اكتب اسمك الكامل.'; form.elements['name'].focus(); return; }
         if (digits(wa).length < 8) { msg.className = 'msg err'; msg.textContent = lang === 'en' ? 'Enter a valid WhatsApp number.' : 'اكتب رقم واتساب صحيح.'; form.elements['whatsapp'].focus(); return; }
 
+        var country = (form.elements['country'] && form.elements['country'].value) || 'مصر';
         var method = btn.dataset.method;
         $$('.pay-m').forEach(function (b) { b.classList.remove('on'); });
         btn.classList.add('on');
@@ -377,7 +380,8 @@
           whatsapp: wa,
           program: program,
           price: price || 'لسه مش محدد',
-          method: method
+          method: method,
+          country: country
         });
 
         var PAY = CFG.pay || {};
@@ -403,8 +407,8 @@
         }
 
         var waMsg = (lang === 'en'
-          ? 'Hi Next Phase, I want to pay for ' + program + ' via ' + labels[method] + '. Name: ' + name
-          : 'أهلاً نيكست فيز، أنا عايز أدفع لبرنامج ' + program + ' عن طريق ' + labels[method] + '. الاسم: ' + name);
+          ? 'Hi Next Phase, I want to pay for ' + program + ' via ' + labels[method] + '. Name: ' + name + '. Country: ' + country + '.'
+          : 'أهلاً نيكست فيز، أنا عايز أدفع لبرنامج ' + program + ' عن طريق ' + labels[method] + '. الاسم: ' + name + '. البلد: ' + country + '.');
         var waBtn = $('#pay-wa');
         waBtn.setAttribute('href', waHref(waMsg));
         if (CFG.whatsapp) { waBtn.setAttribute('target', '_blank'); waBtn.setAttribute('rel', 'noopener'); }
@@ -453,6 +457,7 @@
       var name = form.elements['name'].value.trim();
       var wa = form.elements['whatsapp'].value.trim();
       var q = form.elements['question'].value.trim();
+      var country = (form.elements['country'] && form.elements['country'].value) || 'مصر';
       function say(t, cls) { out.className = 'msg ' + (cls || 'ok'); out.textContent = t; }
 
       if (name.length < 3) return say(en ? 'Enter your full name.' : 'اكتب اسمك الكامل.', 'err');
@@ -460,8 +465,14 @@
       if (q.length < 3) return say(en ? 'Write the question you want to ask.' : 'اكتب السؤال اللي عايز تسأل عنه.', 'err');
 
       var msg = en
-        ? 'Hi Next Phase, I want to book a free consultation.\nName: ' + name + '\nWhatsApp: ' + wa + '\nMy question: ' + q
-        : 'أهلاً نيكست فيز، عايز أحجز استشارة مجانية.\nالاسم: ' + name + '\nرقم الواتساب: ' + wa + '\nسؤالي: ' + q;
+        ? 'Hi Next Phase, I want to book a free consultation.\nName: ' + name + '\nWhatsApp: ' + wa + '\nCountry: ' + country + '\nMy question: ' + q
+        : 'أهلاً نيكست فيز، عايز أحجز استشارة مجانية.\nالاسم: ' + name + '\nرقم الواتساب: ' + wa + '\nالبلد: ' + country + '\nسؤالي: ' + q;
+      var last = window.NF_LAST_RESULT;
+      if (last) {
+        msg += en
+          ? '\nCalculator result: weight ' + last.w + ' kg, height ' + last.h + ' cm, goal ' + last.goalEn + ', maintenance ' + last.keep + ' kcal, target ' + last.target + ' kcal.'
+          : '\nنتيجة الحاسبة: الوزن ' + last.w + ' كجم، الطول ' + last.h + ' سم، الهدف ' + last.goalAr + '، الثبات ' + last.keep + ' سعرة، الهدف ' + last.target + ' سعرة.';
+      }
 
       // open WhatsApp inside the click gesture so popup blockers allow it
       window.open(waHref(msg), '_blank');
@@ -472,6 +483,7 @@
         name: name,
         whatsapp: wa,
         program: 'استشارة مجانية',
+        country: country,
         question: q
       });
 
@@ -499,6 +511,7 @@
       var name = form.elements['name'].value.trim();
       var wa = form.elements['whatsapp'].value.trim();
       var goal = form.elements['goal'].value.trim();
+      var country = (form.elements['country'] && form.elements['country'].value) || 'مصر';
       var consent = form.elements['consent'].checked;
       var bot = form.elements['bot-field'];
       if (bot && bot.value) return;
@@ -520,6 +533,7 @@
         name: name,
         whatsapp: wa,
         program: form.elements['program'].value,
+        country: country,
         goal: goal,
         message: form.elements['message'].value
       }).then(function () {

@@ -78,6 +78,8 @@ window.NF = {
     sheetId: "1hYEK3-seDGO7EBqX-UBNRVW8bLGkWtFLwNvfLJ7GXVY",
     entries: {
       type: "entry.1283860940",
+      email: "entry.1132793197",
+      country: "entry.2096605588",
       name: "entry.2104389493",
       whatsapp: "entry.1962984901",
       program: "entry.1545639062",
