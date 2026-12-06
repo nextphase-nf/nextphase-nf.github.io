@@ -37,7 +37,9 @@ window.NF = {
   media: {
     heroVideo: "",                    // mp4 للخلفية
     videos: "",                       // فيديو الشغل
-    results: [],                      // ["/assets/results/1.jpg", ...]
+    results: [                       // كل زوج: before + after + اسم (اختياري)
+      { before: "/assets/results/1-before.webp", after: "/assets/results/1-after.webp", name: "خالد" }
+    ],
     feedback: []                      // ["/assets/feedback/1.jpg", ...]
   },
 

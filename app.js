@@ -147,7 +147,20 @@
     if (!box) return;
     box.innerHTML = '';
     if (list && list.length) {
-      list.forEach(function (src) {
+      list.forEach(function (item) {
+        if (item && typeof item === 'object') {
+          var p = document.createElement('figure');
+          p.className = 'tile pair';
+          var lb = lang === 'en' ? ['Before', 'After'] : ['قبل', 'بعد'];
+          p.innerHTML = '<div class="pair-imgs"><button type="button" class="ph1"><img src="' + item.before + '" alt="" loading="lazy"><span>' + lb[0] + '</span></button>' +
+            '<button type="button" class="ph2"><img src="' + item.after + '" alt="" loading="lazy"><span>' + lb[1] + '</span></button></div>' +
+            (item.name ? '<figcaption>' + item.name + '</figcaption>' : '');
+          p.querySelector('.ph1').addEventListener('click', function () { openLightbox(item.before); });
+          p.querySelector('.ph2').addEventListener('click', function () { openLightbox(item.after); });
+          box.appendChild(p);
+          return;
+        }
+        var src = item;
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'tile';

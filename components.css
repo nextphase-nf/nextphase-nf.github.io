@@ -153,3 +153,12 @@ body.modal-open{overflow:hidden}
 
 /* fix: keep [hidden] elements hidden even with display rules */
 [hidden]{display:none !important}
+
+/* before/after pair */
+.gal .tile.pair{grid-column:span 2;aspect-ratio:auto;display:block;margin:0;cursor:default;background:#101012}
+.pair-imgs{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.pair-imgs button{position:relative;padding:0;border:0;background:none;cursor:pointer;aspect-ratio:3/4;overflow:hidden}
+.pair-imgs img{width:100%;height:100%;object-fit:cover;display:block}
+.pair-imgs span{position:absolute;top:10px;inset-inline-start:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.04em}
+.pair-imgs .ph2 span{background:var(--green);color:#04170f}
+.gal .tile.pair figcaption{padding:12px 16px;font-weight:800;text-align:center;border-top:1px solid var(--line)}
