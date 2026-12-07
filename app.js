@@ -133,6 +133,14 @@
       var slot = $('#vid-slot');
       slot.innerHTML = '<video src="' + M.videos + '" controls playsinline preload="metadata"></video>';
     }
+    // placeholder-only blocks stay hidden until Adel sends the real content
+    var hasFeedback = !!(M.feedback && M.feedback.length);
+    var revSec = $('#reviews');
+    var revLink = document.querySelector('#nav a[href="#reviews"]');
+    if (revSec) revSec.hidden = !hasFeedback;
+    if (revLink) revLink.hidden = !hasFeedback;
+    var vidSec = $('#videos');
+    if (vidSec) vidSec.hidden = !M.videos;
     if (M.taptap && (M.taptap.number || M.taptap.name)) {
       var tt = $('#taptap-line');
       tt.innerHTML = 'Tap Tap Send: <b>' + (M.taptap.number || '') + '</b>' +

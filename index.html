@@ -37,7 +37,7 @@
     <nav id="nav">
       <a href="#features" data-en="Features">المميزات</a>
       <a href="#results" data-en="Results">النتايج</a>
-      <a href="#reviews" data-en="Reviews">قالوا عنا</a>
+      <a href="#reviews" data-en="Reviews" hidden>قالوا عنا</a>
       <a href="#packages" data-en="Programs">البرامج</a>
       <a href="#calculator" data-en="Calculator">الحاسبة</a>
       <a href="#payment" data-en="Payment">الدفع</a>
@@ -96,7 +96,8 @@
 </div>
 
 <!-- ===== VIDEOS ===== -->
-<section id="videos" class="sec videos-sec">
+<!-- hidden until Adel sends a training video: comes back on its own when config.js media.videos is set (app.js) -->
+<section id="videos" class="sec videos-sec" hidden>
   <div class="wrap">
     <div class="vid-head">
       <h2><span data-en="This is">ده</span> <em data-en="the work.">شغلنا.</em></h2>
@@ -151,7 +152,8 @@
 </section>
 
 <!-- ===== REVIEWS / WHATSAPP SCREENSHOTS ===== -->
-<section id="reviews" class="sec">
+<!-- hidden until Adel sends real testimonials: it comes back on its own when config.js media.feedback has items (app.js) -->
+<section id="reviews" class="sec" hidden>
   <div class="wrap">
     <h2><span data-en="In their">على</span> <em data-en="own words.">لسانهم.</em></h2>
     <p class="sub" data-en="Real messages from Next Phase clients, straight from WhatsApp.">رسايل حقيقية من متدربين نيكست فيز، من واتساب على طول.</p>
@@ -177,7 +179,8 @@
       </blockquote>
     </div>
     <div class="about-side">
-      <div class="coach-ph" id="coach-ph">
+      <!-- hidden until Adel sends a photo of the coach -->
+      <div class="coach-ph" id="coach-ph" hidden>
         <span data-en="[Coach photo]">[صورة الكوتش]</span>
       </div>
       <ul class="stats big">
@@ -729,7 +732,7 @@
     <details><summary data-en="How does payment work?">الدفع بيمشي إزاي؟</summary><p data-en="Pick your program, choose InstaPay, Vodafone Cash or Telda, pay, then send the screenshot on WhatsApp and we activate you.">اختار برنامجك، واختار إنستاباي أو فودافون كاش أو Telda، وادفع، وبعدها ابعت الاسكرين شوت على واتساب ونفعّل اشتراكك.</p></details>
     <details><summary data-en="Does the plan change over time?">الخطة بتتغير مع الوقت؟</summary><p data-en="Yes. As you progress and your results change, the coach adjusts the plan with you.">أيوه. مع تقدمك ونتايجك الكوتش بيعدّل الخطة معاك.</p></details>
     <details><summary data-en="Is the consultation really free?">الاستشارة فعلًا مجانية؟</summary><p data-en="Yes. No money and no commitment — we look at your stage and tell you where to start.">أيوه، مفيش فلوس ومفيش التزام — بنشوف مرحلتك ونقولك تبدأ إزاي.</p></details>
-    <details><summary data-en="How much do the programs cost?">البرامج سعرها كام؟</summary><p data-en="Prices are being set and will be published on this page. Until then, ask us on WhatsApp.">الأسعار لسه بتتحدد وهتتنشر على الصفحة. لحد ما تنزل، اسألنا على واتساب.</p></details>
+    <details><summary data-en="How much do the programs cost?">البرامج سعرها كام؟</summary><p data-en="Prices are on the page: from 2,000 EGP for one month up to 16,000 EGP for a year, and each package shows how long it runs. See the packages section above, or message us on WhatsApp if you want help picking one.">الأسعار على الصفحة: من 2,000 جنيه للشهر لحد 16,000 جنيه في السنة، وكل باقة مكتوب جنبها مدتها. شوف قسم البرامج فوق، ولو محتاج تعرف أنهي واحدة تناسبك كلمنا على واتساب.</p></details>
   </div>
 </section>
 
@@ -1041,6 +1044,6 @@
 
 <script src="/config.js?v=33"></script>
 <script src="/calc.js?v=2"></script>
-<script src="/app.js?v=32"></script>
+<script src="/app.js?v=33"></script>
 </body>
 </html>
