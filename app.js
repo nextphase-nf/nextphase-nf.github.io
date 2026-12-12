@@ -523,9 +523,9 @@
           var wnum = $('#form-wa-num');
           if (wnum) wnum.textContent = ((CFG.pay || {}).vodafone || '01119099983');
           if (waBox) waBox.hidden = false;
-          say(en
-            ? 'Your trial request is in. One more step: send it on WhatsApp so we can start you today.'
-            : 'طلب التجربة وصلنا. فاضل خطوة: ابعته على واتساب علشان نبدأك النهاردة.');
+          // the green handoff box carries the instruction, so no duplicate line above it
+          out.className = 'msg';
+          out.textContent = '';
         } else {
           say(en
             ? 'Your request is in. We will message you on WhatsApp as soon as we can.'
