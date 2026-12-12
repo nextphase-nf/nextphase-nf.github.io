@@ -296,11 +296,11 @@
   function closeModal(el) { el.hidden = true; if (!$$('.modal:not([hidden])').length) document.body.classList.remove('modal-open'); }
 
   var PKG = {
-    m1: { ar: 'Silver — شهر', en: 'Silver — 1 month', priceKey: 'm1' },
-    m2: { ar: 'Gold — شهرين', en: 'Gold — 2 months', priceKey: 'm2' },
-    m3: { ar: 'Platinum — 3 شهور', en: 'Platinum — 3 months', priceKey: 'm3' },
-    m6: { ar: 'Master — 6 شهور', en: 'Master — 6 months', priceKey: 'm6' },
-    m12: { ar: 'Challenger — 12 شهر', en: 'Challenger — 12 months', priceKey: 'm12' }
+    m1: { ar: 'باقة شهر واحد', en: '1-month package', priceKey: 'm1' },
+    m2: { ar: 'باقة شهرين', en: '2-month package', priceKey: 'm2' },
+    m3: { ar: 'باقة 3 شهور', en: '3-month package', priceKey: 'm3' },
+    m6: { ar: 'باقة 6 شهور', en: '6-month package', priceKey: 'm6' },
+    m12: { ar: 'باقة 12 شهر', en: '12-month package', priceKey: 'm12' }
   };
   var pendingPkg = null;
   var currentPkgKey = null;
@@ -428,83 +428,32 @@
     form.addEventListener('submit', function (e) { e.preventDefault(); });
   }
 
-  /* ---------------- free consultation ---------------- */
-  function consultFlow() {
-    var m = $('#consult');
-    if (!m) return;
-    var form = $('#consult-form');
-    var out = $('#consult-msg');
-    var btn = $('#consult-go');
-
-    function reset() {
-      form.reset();
-      out.className = 'msg';
-      out.textContent = '';
-      if (btn) {
-        btn.type = 'submit';
-        btn.disabled = false;
-        btn.onclick = null;
-        btn.textContent = lang === 'en' ? 'Send on WhatsApp' : 'ابعت على واتساب';
+  /* ---------------- free program → the form ---------------- */
+  function goToForm(program) {
+    var sec = document.getElementById('apply');
+    var form = $('#apply-form');
+    if (!form) return;
+    var en = lang === 'en';
+    try {
+      var sel = form.elements['program'];
+      if (sel && program) {
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === program) { sel.selectedIndex = i; break; }
+        }
       }
-    }
-
-    $$('[data-consult]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        reset();
-        openModal(m);
-        track('consult_open', { link_location: (a.closest('section') || {}).id || 'page' });
-        var f = form.elements['name'];
-        if (f) setTimeout(function () { try { f.focus(); } catch (err) {} }, 60);
-      });
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var en = lang === 'en';
-      var name = form.elements['name'].value.trim();
-      var wa = form.elements['whatsapp'].value.trim();
-      var q = form.elements['question'].value.trim();
-      var country = (form.elements['country'] && form.elements['country'].value) || 'مصر';
-      function say(t, cls) { out.className = 'msg ' + (cls || 'ok'); out.textContent = t; }
-
-      if (name.length < 3) return say(en ? 'Enter your full name.' : 'اكتب اسمك الكامل.', 'err');
-      if (digits(wa).length < 8) return say(en ? 'Enter a valid WhatsApp number.' : 'اكتب رقم واتساب صحيح.', 'err');
-      if (q.length < 3) return say(en ? 'Write the question you want to ask.' : 'اكتب السؤال اللي عايز تسأل عنه.', 'err');
-
-      var msg = en
-        ? 'Hi Next Phase, I want to book a free consultation.\nName: ' + name + '\nWhatsApp: ' + wa + '\nCountry: ' + country + '\nMy question: ' + q
-        : 'أهلاً نيكست فيز، عايز أحجز استشارة مجانية.\nالاسم: ' + name + '\nرقم الواتساب: ' + wa + '\nالبلد: ' + country + '\nسؤالي: ' + q;
       var last = window.NF_LAST_RESULT;
-      if (last) {
-        msg += en
-          ? '\nCalculator result: weight ' + last.w + ' kg, height ' + last.h + ' cm, goal ' + last.goalEn + ', maintenance ' + last.keep + ' kcal, target ' + last.target + ' kcal.'
-          : '\nنتيجة الحاسبة: الوزن ' + last.w + ' كجم، الطول ' + last.h + ' سم، الهدف ' + last.goalAr + '، الثبات ' + last.keep + ' سعرة، الهدف ' + last.target + ' سعرة.';
+      var msg = form.elements['message'];
+      if (last && msg && !msg.value) {
+        msg.value = en
+          ? 'Calculator result: weight ' + last.w + ' kg, height ' + last.h + ' cm, goal ' + last.goalEn + ', maintenance ' + last.keep + ' kcal, target ' + last.target + ' kcal.'
+          : 'نتيجة الحاسبة: الوزن ' + last.w + ' كجم، الطول ' + last.h + ' سم، الهدف ' + last.goalAr + '، الثبات ' + last.keep + ' سعرة، الهدف ' + last.target + ' سعرة.';
       }
-
-      // open WhatsApp inside the click gesture so popup blockers allow it
-      window.open(waHref(msg), '_blank');
-      track('whatsapp_click', { link_location: 'consult_modal' });
-
-      postLead({
-        type: 'استشارة مجانية — من الموقع',
-        name: name,
-        whatsapp: wa,
-        program: 'استشارة مجانية',
-        country: country,
-        question: q
-      });
-
-      say(en
-        ? 'Saved. WhatsApp should be open with your message — just tap send. If it did not open, use the button below.'
-        : 'اتسجل. واتساب المفروض يكون فتح برسالتك — بس تدوس إرسال. لو مفتحش، استخدم الزرار اللي تحت.');
-
-      if (btn) {
-        btn.type = 'button';
-        btn.textContent = en ? 'Open WhatsApp again' : 'افتح واتساب تاني';
-        btn.onclick = function (ev) { ev.preventDefault(); window.open(waHref(msg), '_blank'); };
-      }
-    });
+    } catch (err) {}
+    if (sec) { try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { sec.scrollIntoView(); } }
+    setTimeout(function () {
+      var n = form.elements['name'];
+      if (n) { try { n.focus({ preventScroll: true }); } catch (err) { n.focus(); } }
+    }, 420);
   }
 
   /* ---------------- apply form ---------------- */
@@ -581,11 +530,20 @@
     buildPeople('#gal-results', (CFG.media || {}).people);
     buildGallery('#gal-feedback', (CFG.media || {}).feedback, '[رسالة من عميل]', '[Client message]', 'shots');
 
-    chrome(); payFlow(); consultFlow(); applyForm(); intro(); countUp(); reveal();
+    chrome(); payFlow(); applyForm(); intro(); countUp(); reveal();
 
     // package buttons → policy gate → payment modal
     $$('[data-pkg]').forEach(function (b) {
       b.addEventListener('click', function () { openPolicy(b.dataset.pkg); });
+    });
+
+    // free program: always the form, and the visitor fills it
+    $$('[data-try]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        goToForm('استشارة مجانية');
+        track('form_open', { link_location: (b.closest('section') || {}).id || 'page' });
+      });
     });
     var cb = $('#terms-ok'), go = $('#terms-go');
     if (cb) cb.addEventListener('change', function () {
@@ -601,48 +559,6 @@
     var tl = $('#open-terms');
     if (tl) tl.addEventListener('click', function () { openPolicy(null); });
 
-
-    // hero 90-day challenge → the 3-month (Platinum) package
-    var challengeTimer = null;
-    function showChallengeNote() {
-      var t = $('#challenge-note');
-      if (!t) {
-        t = document.createElement('div');
-        t.id = 'challenge-note';
-        t.className = 'challenge-note';
-        t.setAttribute('role', 'status');
-        document.body.appendChild(t);
-      }
-      t.innerHTML = lang === 'en'
-        ? 'The 3-month plan is <b>the 90-day challenge</b> — the Platinum card below.'
-        : 'باقة الـ3 شهور هي <b>تحدي الـ90 يوم</b> — كارت Platinum اللي تحت.';
-      t.classList.add('on');
-    }
-    $$('[data-challenge]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var card = $('.tier-card.rank-platinum');
-        if (!card) return;
-        e.preventDefault();
-        $$('.tier-card.challenge-hit').forEach(function (c) { c.classList.remove('challenge-hit'); });
-        card.classList.add('challenge-hit');
-        try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { card.scrollIntoView(); }
-        // photos above can still be loading and shift the page, so re-centre once the layout settles
-        [900, 1800].forEach(function (ms) {
-          setTimeout(function () {
-            var r = card.getBoundingClientRect();
-            if (Math.abs(r.top - (window.innerHeight - r.height) / 2) > 90) card.scrollIntoView({ behavior: 'auto', block: 'center' });
-          }, ms);
-        });
-        showChallengeNote();
-        track('challenge_click', { link_location: 'hero' });
-        if (challengeTimer) clearTimeout(challengeTimer);
-        challengeTimer = setTimeout(function () {
-          card.classList.remove('challenge-hit');
-          var t = $('#challenge-note');
-          if (t) t.classList.remove('on');
-        }, 7000);
-      });
-    });
 
     // close handlers
     $$('[data-close]').forEach(function (b) {

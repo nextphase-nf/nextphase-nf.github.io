@@ -9,7 +9,7 @@ window.NF = {
   /* ---- Payment handles (لسه فاضية = بتظهر "يتحدد" على الموقع) ---- */
   pay: {
     instapay: "",                     // لينك إنستاباي أو اليوزرنيم
-    vodafone: "",                     // رقم فودافون كاش
+    vodafone: "01119099983",          // رقم فودافون كاش
     telda: "",                        // يوزرنيم Telda
     taptap: { number: "", name: "" }  // بره مصر: Tap Tap Send + الاسم القانوني
   },
