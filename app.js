@@ -496,18 +496,41 @@
       btn.disabled = true;
       btn.textContent = en ? 'Sending…' : 'بتبعت…';
 
+      var programVal = form.elements['program'].value;
+      var isTrial = /\u062a\u062c\u0631\u0628\u0629/.test(programVal);
+      var waBox = $('#form-wa');
+      if (waBox) waBox.hidden = true;
+
       postLead({
-        type: 'استفسار من الفورم',
+        type: isTrial ? 'تجربة مجانية — من الموقع' : 'استفسار من الفورم',
         name: name,
         whatsapp: wa,
-        program: form.elements['program'].value,
+        program: programVal,
         country: country,
         goal: goal,
         message: form.elements['message'].value
       }).then(function () {
-        say(en
-          ? 'Your request is in. We will message you on WhatsApp as soon as we can.'
-          : 'وصلنا طلبك. هنكلمك على واتساب في أقرب وقت.');
+        if (isTrial) {
+          var tmsg = en
+            ? 'Hi Next Phase, I filled the form on the website and I want to try the program for free. Name: ' + name + ' — WhatsApp: ' + wa + ' — Country: ' + country + ' — Goal: ' + goal
+            : 'أهلاً نيكست فيز، أنا ملاّ الفورم على الموقع وعايز أجرّب البرنامج مجانًا. الاسم: ' + name + ' — واتساب: ' + wa + ' — البلد: ' + country + ' — الهدف: ' + goal;
+          var wbtn = $('#form-wa-btn');
+          if (wbtn) {
+            wbtn.setAttribute('href', waHref(tmsg));
+            wbtn.setAttribute('target', '_blank');
+            wbtn.setAttribute('rel', 'noopener');
+          }
+          var wnum = $('#form-wa-num');
+          if (wnum) wnum.textContent = ((CFG.pay || {}).vodafone || '01119099983');
+          if (waBox) waBox.hidden = false;
+          say(en
+            ? 'Your trial request is in. One more step: send it on WhatsApp so we can start you today.'
+            : 'طلب التجربة وصلنا. فاضل خطوة: ابعته على واتساب علشان نبدأك النهاردة.');
+        } else {
+          say(en
+            ? 'Your request is in. We will message you on WhatsApp as soon as we can.'
+            : 'وصلنا طلبك. هنكلمك على واتساب في أقرب وقت.');
+        }
         form.reset();
       }).catch(function () {
         say(en
@@ -556,8 +579,9 @@
     $$('[data-try]').forEach(function (b) {
       b.addEventListener('click', function (e) {
         e.preventDefault();
-        goToForm('استشارة مجانية');
-        track('form_open', { link_location: (b.closest('section') || {}).id || 'page' });
+        var trial = b.getAttribute('data-try') === 'trial';
+        goToForm(trial ? 'تجربة مجانية 14 يوم' : 'استشارة مجانية');
+        track('form_open', { link_location: (b.closest('section') || {}).id || 'page', mode: trial ? 'trial' : 'consult' });
       });
     });
     var tl = $('#open-terms');
