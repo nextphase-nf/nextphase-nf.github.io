@@ -344,3 +344,6 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
 /* whatsapp buttons: keep the logo small next to the label */
 .btn.wa svg{width:18px;height:18px;flex:0 0 auto}
 .pay-cta .btn{max-width:360px;margin:0 auto}
+
+/* mobile: keep the footer's last row clear of the floating WhatsApp button */
+@media(max-width:720px){.foot{padding-bottom:104px}}
