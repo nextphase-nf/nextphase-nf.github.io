@@ -576,6 +576,33 @@
     var tl = $('#open-terms');
     if (tl) tl.addEventListener('click', function () { openPolicy(); });
 
+    // hero anchors: land on their card even when the first tap comes while the page is still settling
+    $$('a[href="#free-consult"], a[href="#pkg-3m"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = (a.getAttribute('href') || '').slice(1);
+        var t = id && document.getElementById(id);
+        if (!t) return;
+        e.preventDefault();
+        try { history.replaceState(null, '', '#' + id); } catch (err) { location.hash = '#' + id; }
+        var cancelled = false;
+        var stop = function () { cancelled = true; };
+        ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+          window.addEventListener(ev, stop, { passive: true, once: true });
+        });
+        var go = function () {
+          try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { t.scrollIntoView(); }
+        };
+        go();
+        [420, 1000].forEach(function (ms) {
+          setTimeout(function () {
+            if (cancelled) return;
+            var r = t.getBoundingClientRect();
+            if (Math.abs(r.top - 96) > 12) go();
+          }, ms);
+        });
+      });
+    });
+
 
     // close handlers
     $$('[data-close]').forEach(function (b) {
