@@ -13,8 +13,8 @@
 <link rel="icon" type="image/png" href="/assets/logo-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=37">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=38">
 <link rel="stylesheet" href="/components.css?v=33">
 </head>
 <body>
@@ -518,39 +518,16 @@
 <!-- ===== PAYMENT ===== -->
 <section id="payment" class="sec alt">
   <div class="wrap">
-    <h2><span data-en="Easy payment">طرق دفع</span> <em data-en="options">سهلة</em></h2>
-    <p class="sub" data-en="Pay with any major Egyptian wallet or app, then send the confirmation on WhatsApp.">ادفع بأي محفظة أو تطبيق مشهور في مصر، وبعدها ابعت التأكيد على واتساب.</p>
-    <div class="grid g4 pay-grid">
-      <article class="card pay-card" id="pay-card-instapay">
-        <h3>InstaPay</h3>
-        <p class="handle" data-pay="instapay">يتحدد</p>
-        <p class="hint" data-en="Send the payment and screenshot the confirmation.">ابعت الدفعة واعمل سكرين شوت للتأكيد.</p>
-      </article>
-      <article class="card pay-card" id="pay-card-vodafone">
-        <h3 data-en="Vodafone Cash">فودافون كاش</h3>
-        <p class="handle" data-pay="vodafone">يتحدد</p>
-        <p class="hint" data-en="Transfer and keep the transaction reference.">حوّل واحتفظ برقم العملية.</p>
-      </article>
-      <article class="card pay-card" id="pay-card-telda">
-        <h3>Telda</h3>
-        <p class="handle" data-pay="telda">يتحدد</p>
-        <p class="hint" data-en="Search the username in Telda and send.">دور على اليوزرنيم في Telda وابعت.</p>
-      </article>
-    </div>
-
-    <div class="abroad">
-      <div class="abroad-txt">
-        <p class="nb-k" data-en="OUTSIDE EGYPT?">بره مصر؟</p>
-        <h3 data-en="Transfer from anywhere">حوّل من أي مكان</h3>
-        <p data-en="Message us on WhatsApp and we will send you the transfer details for your country, or pay via Tap Tap Send.">كلمنا على واتساب وهنبعتلك بيانات التحويل المناسبة لبلدك، أو ادفع عن طريق Tap Tap Send.</p>
-        <p class="tt" id="taptap-line" hidden></p>
-      </div>
-      <a class="btn wa" data-wa="أنا بره مصر ومحتاج بيانات التحويل" href="#apply">
-        <span data-en="Message us">كلمنا</span>
-      </a>
-    </div>
-
-    <p class="note" data-en="After you pay, send the confirmation on WhatsApp and we activate your subscription.">بعد ما تدفع، ابعت التأكيد على واتساب ونفعّل اشتراكك.</p>
+    <h2><span data-en="Payment">طرق</span> <em data-en="methods">الدفع</em></h2>
+    <p class="sub" data-en="We accept payment through:">بنقبل الدفع عن طريق:</p>
+    <ul class="pay-icons">
+      <li class="pay-icon">
+        <span class="pi-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10.5h19"/><circle cx="17.4" cy="14.6" r="1.3" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="pi-name" data-en="Vodafone Cash">فودافون كاش</span>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -914,6 +891,6 @@
 
 <script src="/config.js?v=35"></script>
 <script src="/calc.js?v=2"></script>
-<script src="/app.js?v=34"></script>
+<script src="/app.js?v=35"></script>
 </body>
 </html>

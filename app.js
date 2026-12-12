@@ -143,9 +143,11 @@
     if (vidSec) vidSec.hidden = !M.videos;
     if (M.taptap && (M.taptap.number || M.taptap.name)) {
       var tt = $('#taptap-line');
-      tt.innerHTML = 'Tap Tap Send: <b>' + (M.taptap.number || '') + '</b>' +
-        (M.taptap.name ? ' — ' + M.taptap.name : '');
-      tt.hidden = false;
+      if (tt) {
+        tt.innerHTML = 'Tap Tap Send: <b>' + (M.taptap.number || '') + '</b>' +
+          (M.taptap.name ? ' — ' + M.taptap.name : '');
+        tt.hidden = false;
+      }
     }
   }
 
