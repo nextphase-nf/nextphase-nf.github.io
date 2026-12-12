@@ -347,3 +347,6 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
 
 /* mobile: keep the footer's last row clear of the floating WhatsApp button */
 @media(max-width:720px){.foot{padding-bottom:104px}}
+
+/* the free-consultation card is a scroll target from the hero */
+.tier-card{scroll-margin-top:96px}
