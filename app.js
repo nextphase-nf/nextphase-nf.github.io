@@ -403,36 +403,27 @@
           country: country
         });
 
-        var PAY = CFG.pay || {};
-        var handle = PAY[method] || '';
         var labels = { instapay: 'InstaPay', vodafone: lang === 'en' ? 'Vodafone Cash' : 'فودافون كاش', telda: 'Telda' };
         var instr = $('#pay-instr');
-        if (handle) {
-          instr.innerHTML = (lang === 'en'
-            ? 'Send the payment to <b>' + handle + '</b> via ' + labels[method] + ', then send the screenshot on WhatsApp.'
-            : 'حوّل على <b>' + handle + '</b> عن طريق ' + labels[method] + '، وبعدها ابعت الاسكرين شوت على واتساب.');
-          var copy = $('#pay-copy');
-          copy.hidden = false;
-          copy.onclick = function () {
-            if (navigator.clipboard) navigator.clipboard.writeText(handle);
-            copy.textContent = lang === 'en' ? 'Copied' : 'اتنسخ';
-            setTimeout(function () { copy.textContent = lang === 'en' ? 'Copy' : 'انسخ'; }, 1600);
-          };
-        } else {
-          instr.innerHTML = (lang === 'en'
-            ? 'Payment details for <b>' + labels[method] + '</b> are not published yet. Message us on WhatsApp and we will send them right away.'
-            : 'بيانات <b>' + labels[method] + '</b> لسه مش متاحة على الموقع. كلمنا على واتساب وهنبعتلك بيانات الدفع على طول.');
-          $('#pay-copy').hidden = true;
+        if (instr) {
+          instr.textContent = lang === 'en'
+            ? 'We send the payment number inside the chat. Tap the button and send the message.'
+            : 'هنبعتلك رقم الدفع في الشات. دوس الزرار وابعت الرسالة.';
         }
 
         var waMsg = (lang === 'en'
-          ? 'Hi Next Phase, I want to pay for ' + program + ' via ' + labels[method] + '. Name: ' + name + '. Country: ' + country + '.'
-          : 'أهلاً نيكست فيز، أنا عايز أدفع لبرنامج ' + program + ' عن طريق ' + labels[method] + '. الاسم: ' + name + '. البلد: ' + country + '.');
+          ? 'Hi Next Phase, I want to pay for ' + program + ' via ' + labels[method] + '. Name: ' + name + '. My WhatsApp: ' + wa + '. Country: ' + country + '. Please send me the payment number.'
+          : 'أهلاً نيكست فيز، أنا عايز أدفع لبرنامج ' + program + ' عن طريق ' + labels[method] + '. الاسم: ' + name + '. رقمي: ' + wa + '. البلد: ' + country + '. ابعتولي رقم الدفع.');
         var waBtn = $('#pay-wa');
-        waBtn.setAttribute('href', waHref(waMsg));
-        if (CFG.whatsapp) { waBtn.setAttribute('target', '_blank'); waBtn.setAttribute('rel', 'noopener'); }
+        if (waBtn) {
+          waBtn.setAttribute('href', waHref(waMsg));
+          waBtn.setAttribute('target', '_blank');
+          waBtn.setAttribute('rel', 'noopener');
+        }
 
         $('#pay-next').hidden = false;
+        // hand the buyer straight to WhatsApp inside the click gesture
+        try { window.open(waHref(waMsg), '_blank'); } catch (err) {}
       });
     });
 
@@ -520,8 +511,6 @@
             wbtn.setAttribute('target', '_blank');
             wbtn.setAttribute('rel', 'noopener');
           }
-          var wnum = $('#form-wa-num');
-          if (wnum) wnum.textContent = ((CFG.pay || {}).vodafone || '01119099983');
           if (waBox) waBox.hidden = false;
           // the green handoff box carries the instruction, so no duplicate line above it
           out.className = 'msg';

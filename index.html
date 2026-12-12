@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=42">
+<link rel="stylesheet" href="/style.css?v=43">
 <link rel="stylesheet" href="/components.css?v=34">
 </head>
 <body>
@@ -465,6 +465,12 @@
         <span class="pi-name" data-en="Vodafone Cash">فودافون كاش</span>
       </li>
     </ul>
+    <p class="pay-cta">
+      <a class="btn wa" data-wa="عايز أدفع، ابعتولي بيانات الدفع" href="#apply">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        <span data-en="Get the payment details on WhatsApp">اطلب بيانات الدفع على واتساب</span>
+      </a>
+    </p>
   </div>
 </section>
 
@@ -623,8 +629,7 @@
       <div class="wa-handoff" id="form-wa" hidden>
         <p class="wh-t" data-en="One more step: send it on WhatsApp so we can start you today.">فاضل خطوة: ابعته على واتساب علشان نبدأك النهاردة.</p>
         <a class="btn wa" id="form-wa-btn" href="#" target="_blank" rel="noopener" data-en="Send on WhatsApp">ابعت على واتساب</a>
-        <p class="wh-n" data-en="Or message the number directly:">أو كلّم الرقم مباشرة:</p>
-        <p class="wh-num" id="form-wa-num">01119099983</p>
+
       </div>
     </form>
   </div>
@@ -698,9 +703,9 @@
 
     <div class="foot-col">
       <h4 data-en="Payment">الدفع</h4>
-      <ul class="foot-pay">
-        <li><span data-en="Vodafone Cash">فودافون كاش</span>: <b data-pay="vodafone">يتحدد</b></li>
-      </ul>
+      <a class="btn wa sm" data-wa="عايز أدفع، ابعتولي بيانات الدفع" href="#apply">
+        <span data-en="Get the payment details">اطلب بيانات الدفع</span>
+      </a>
     </div>
 
     <div class="foot-col">
@@ -845,17 +850,16 @@
 
       <p class="pay-label" data-en="Choose how you want to pay:">اختار طريقة الدفع:</p>
       <div class="pay-methods">
-        <button type="button" class="pay-m" data-method="vodafone"><span data-en="Vodafone Cash">فودافون كاش</span><em data-pay="vodafone">يتحدد</em></button>
+        <button type="button" class="pay-m" data-method="vodafone"><span data-en="Vodafone Cash">فودافون كاش</span><em data-en="Pay on WhatsApp">الدفع على واتساب</em></button>
       </div>
 
       <p class="msg" id="pay-msg" role="status" aria-live="polite"></p>
 
       <div class="pay-next" id="pay-next" hidden>
-        <p class="pay-instr" id="pay-instr"></p>
+        <p class="pay-instr" id="pay-instr" data-en="We send the payment number inside the chat. Tap the button and send the message.">هنبعتلك رقم الدفع في الشات. دوس الزرار وابعت الرسالة.</p>
         <div class="pay-actions">
-          <button type="button" class="btn o sm" id="pay-copy" hidden data-en="Copy">انسخ</button>
           <a class="btn wa sm" id="pay-wa" href="#apply" target="_blank" rel="noopener">
-            <span data-en="Send screenshot on WhatsApp">ابعت الاسكرين شوت على واتساب</span>
+            <span data-en="Open WhatsApp">افتح واتساب</span>
           </a>
         </div>
       </div>
@@ -869,8 +873,8 @@
   <img id="lightbox-img" alt="">
 </div>
 
-<script src="/config.js?v=35"></script>
+<script src="/config.js?v=36"></script>
 <script src="/calc.js?v=2"></script>
-<script src="/app.js?v=38"></script>
+<script src="/app.js?v=39"></script>
 </body>
 </html>

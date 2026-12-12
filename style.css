@@ -336,3 +336,7 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
 .wa-handoff .btn{width:100%}
 .wa-handoff .wh-n{margin:12px 0 2px;font-size:12.5px;color:var(--muted)}
 .wa-handoff .wh-num{margin:0;font-size:1.05rem;font-weight:900;color:#fff;letter-spacing:.06em;direction:ltr}
+
+/* payment section: one WhatsApp button instead of a printed number */
+.pay-cta{margin:26px 0 0;text-align:center}
+.pay-cta .btn{display:inline-flex}
