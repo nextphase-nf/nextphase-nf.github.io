@@ -304,16 +304,17 @@
     m6: { ar: 'باقة 6 شهور', en: '6-month package', priceKey: 'm6' },
     m12: { ar: 'باقة 12 شهر', en: '12-month package', priceKey: 'm12' }
   };
-  var pendingPkg = null;
   var currentPkgKey = null;
 
-  function openPolicy(pkg) {
-    pendingPkg = pkg || null;
+  /* the terms on their own (footer link) — the buy flow carries them inside the payment modal */
+  function openPolicy() {
     var m = $('#policy');
+    if (!m) return;
     var cb = $('#terms-ok');
-    cb.checked = false;
-    $('#terms-go').disabled = true;
-    $('#terms-go').style.opacity = '.5';
+    var agree = cb ? cb.closest('.check') : null;
+    var go = $('#terms-go');
+    if (agree) agree.hidden = true;
+    if (go) go.hidden = true;
     openModal(m);
   }
 
@@ -327,6 +328,8 @@
     $('#pay-program').value = p.ar;
     $('#pay-msg').textContent = '';
     $('#pay-msg').className = 'msg';
+    var tokReset = $('#pay-terms-ok');
+    if (tokReset) tokReset.checked = false;
     $('#pay-next').hidden = true;
     $$('.pay-m').forEach(function (b) { b.classList.remove('on'); });
     openModal($('#pay'));
@@ -373,6 +376,12 @@
         var name = form.elements['name'].value.trim();
         var wa = form.elements['whatsapp'].value.trim();
         var msg = $('#pay-msg');
+        var tok = $('#pay-terms-ok');
+        if (tok && !tok.checked) {
+          msg.className = 'msg err';
+          msg.textContent = lang === 'en' ? 'Read and accept the terms first.' : 'اقرأ الشروط ووافق عليها الأول.';
+          return;
+        }
         if (name.length < 3) { msg.className = 'msg err'; msg.textContent = lang === 'en' ? 'Enter your full name.' : 'اكتب اسمك الكامل.'; form.elements['name'].focus(); return; }
         if (digits(wa).length < 8) { msg.className = 'msg err'; msg.textContent = lang === 'en' ? 'Enter a valid WhatsApp number.' : 'اكتب رقم واتساب صحيح.'; form.elements['whatsapp'].focus(); return; }
 
@@ -534,10 +543,14 @@
 
     chrome(); payFlow(); applyForm(); intro(); countUp(); reveal();
 
-    // package buttons → policy gate → payment modal
+    // buy now → the payment modal directly (terms live inside it)
     $$('[data-pkg]').forEach(function (b) {
-      b.addEventListener('click', function () { openPolicy(b.dataset.pkg); });
+      b.addEventListener('click', function () { openPay(b.dataset.pkg); });
     });
+
+    // one copy of the terms: the footer modal's text is mirrored into the payment modal
+    var tb = $('#pay-terms-body'), tsrc = $('#policy .terms-body');
+    if (tb && tsrc) tb.innerHTML = tsrc.innerHTML;
 
     // free program: always the form, and the visitor fills it
     $$('[data-try]').forEach(function (b) {
@@ -547,19 +560,8 @@
         track('form_open', { link_location: (b.closest('section') || {}).id || 'page' });
       });
     });
-    var cb = $('#terms-ok'), go = $('#terms-go');
-    if (cb) cb.addEventListener('change', function () {
-      go.disabled = !cb.checked;
-      go.style.opacity = cb.checked ? '1' : '.5';
-    });
-    if (go) go.addEventListener('click', function () {
-      if (!cb.checked) return;
-      var pkg = pendingPkg;
-      closeModal($('#policy'));
-      if (pkg) openPay(pkg);
-    });
     var tl = $('#open-terms');
-    if (tl) tl.addEventListener('click', function () { openPolicy(null); });
+    if (tl) tl.addEventListener('click', function () { openPolicy(); });
 
 
     // close handlers
