@@ -35,13 +35,13 @@
       <img src="/assets/logo-light.png" alt="Next Phase — Online Training Agency" width="136" height="40">
     </a>
     <nav id="nav">
-      <a href="#features" data-en="Features">المميزات</a>
       <a href="#results" data-en="Results">النتايج</a>
-      <a href="#reviews" data-en="Reviews" hidden>قالوا عنا</a>
       <a href="#packages" data-en="Programs">البرامج</a>
-      <a href="#calculator" data-en="Calculator">الحاسبة</a>
+      <a href="#features" data-en="Features">المميزات</a>
       <a href="#payment" data-en="Payment">الدفع</a>
+      <a href="#calculator" data-en="Calculator">الحاسبة</a>
       <a href="#faq" data-en="FAQ">الأسئلة</a>
+      <a href="#reviews" data-en="Reviews" hidden>قالوا عنا</a>
     </nav>
     <div class="bar-actions">
       <button class="lang" id="lang" aria-label="language">EN</button>
@@ -83,7 +83,7 @@
       <path d="M56 55v10M64 55v10M52 58v4M68 58v4M56 60h8" stroke="currentColor" stroke-width="1.6" fill="none"/>
     </svg>
   </div>
-  <a class="scroll" href="#videos" aria-hidden="true"><span data-en="Scroll">انزل تحت</span> ↓</a>
+  <a class="scroll" href="#results" aria-hidden="true"><span data-en="Scroll">انزل تحت</span> ↓</a>
 </section>
 
 <!-- ===== MARQUEE ===== -->
@@ -93,6 +93,15 @@
     <span>افهم مرحلتك</span><i>◆</i><span class="out">التزام</span><i>◆</i><span>استمرارية</span><i>◆</i><span class="out">خطة شخصية</span><i>◆</i><span>مفيش طرق مختصرة</span><i>◆</i><span class="out">كل يوم خطوة</span><i>◆</i><span>تدريب أونلاين</span><i>◆</i><span class="out">عادات صحية</span><i>◆</i>
   </div>
 </div>
+
+<!-- ===== RESULTS ===== -->
+<section id="results" class="sec alt">
+  <div class="wrap">
+    <h2><span data-en="Real people.">ناس حقيقية.</span> <em data-en="Real results.">نتايج حقيقية.</em></h2>
+    <p class="sub" data-en="Before and after photos from Next Phase clients. Tap any photo to see it bigger.">صور قبل وبعد من شغل نيكست فيز. دوس على أي صورة تشوفها أكبر.</p>
+    <div class="gal" id="gal-results"></div>
+  </div>
+</section>
 
 <!-- ===== VIDEOS ===== -->
 <!-- hidden until Adel sends a training video: comes back on its own when config.js media.videos is set (app.js) -->
@@ -111,45 +120,6 @@
   </div>
 </section>
 
-<!-- ===== FEATURES ===== -->
-<section id="features" class="sec">
-  <div class="wrap">
-    <h2><span data-en="Everything you need">كل اللي محتاجه</span> <em data-en="to start right">علشان تبدأ صح</em></h2>
-    <p class="sub" data-en="Training, nutrition and habits — one plan built on your stage, not generic advice.">تدريب وتغذية وعادات — بخطة واحدة مبنية على مرحلتك، مش كلام عام.</p>
-    <div class="grid g2">
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></div>
-        <h3 data-en="A plan built for you">خطة تدريب على مقاسك</h3>
-        <p data-en="The training adapts to your level and whatever you actually have — a full gym or just your room.">التمرين بيتظبط على مستواك والأدوات اللي عندك، سواء جيم كامل أو البيت.</p>
-      </article>
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3v7a4 4 0 0 0 8 0V3M8 3v18M16 3c2 0 3 2 3 5s-1 5-3 5v8"/></svg></div>
-        <h3 data-en="Nutrition that fits your day">تغذية تناسب يومك</h3>
-        <p data-en="A flexible eating plan built on your body, goal and budget. No one-size diet.">نظام أكل مرن على جسمك وهدفك وميزانيتك. مفيش دايت جاهز للكل.</p>
-      </article>
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.9 8.9 0 0 1-4-.9L3 21l1.9-5.2a8.3 8.3 0 0 1-.9-3.9A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></div>
-        <h3 data-en="Follow-up with your coach">متابعة مع الكوتش</h3>
-        <p data-en="Direct contact and steady follow-up, and the plan gets adjusted as you progress.">تواصل مباشر ومتابعة مستمرة، والخطة بتتعدل مع تقدمك.</p>
-      </article>
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 6.6a5 5 0 0 0-7.1 0L12 8.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 22.4l8.8-8.7a5 5 0 0 0 0-7.1z"/></svg></div>
-        <h3 data-en="Habits that stay">عادات بتفضل معاك</h3>
-        <p data-en="We build habits that last, not a temporary diet you quit after a month.">بنبني عادات مستمرة، مش دايت مؤقت بتسيبه بعد شهر.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== RESULTS ===== -->
-<section id="results" class="sec alt">
-  <div class="wrap">
-    <h2><span data-en="Real people.">ناس حقيقية.</span> <em data-en="Real results.">نتايج حقيقية.</em></h2>
-    <p class="sub" data-en="Before and after photos from Next Phase clients. Tap any photo to see it bigger.">صور قبل وبعد من شغل نيكست فيز. دوس على أي صورة تشوفها أكبر.</p>
-    <div class="gal" id="gal-results"></div>
-  </div>
-</section>
-
 <!-- ===== REVIEWS / WHATSAPP SCREENSHOTS ===== -->
 <!-- hidden until Adel sends real testimonials: it comes back on its own when config.js media.feedback has items (app.js) -->
 <section id="reviews" class="sec" hidden>
@@ -161,31 +131,6 @@
       <article class="card quote ph"><p data-en="[Client review]">[رأي عميل]</p><footer><b data-en="Name">الاسم</b><span data-en="Program">البرنامج</span></footer></article>
       <article class="card quote ph"><p data-en="[Client review]">[رأي عميل]</p><footer><b data-en="Name">الاسم</b><span data-en="Program">البرنامج</span></footer></article>
       <article class="card quote ph"><p data-en="[Client review]">[رأي عميل]</p><footer><b data-en="Name">الاسم</b><span data-en="Program">البرنامج</span></footer></article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== ABOUT ===== -->
-<section id="about" class="sec alt">
-  <div class="wrap about">
-    <div>
-      <h2><span data-en="NEXT PHASE">نيكست فيز</span> <em data-en="online training">تدريب أونلاين</em></h2>
-      <p data-en="Next Phase is an online training agency with Coach Abdalla. We help you understand the stage you are in, then build your body with a clear plan and real follow-up.">نيكست فيز وكالة تدريب أونلاين مع كوتش عبدالله: بنساعدك تفهم مرحلتك، وتبني جسمك بخطة واضحة ومتابعة حقيقية.</p>
-      <p data-en="Our goal is not a quick fix you forget — it is a change that stays with you.">هدفنا مش حل سريع وتخلص منه — هدفنا تغيير يفضل معاك.</p>
-      <blockquote>
-        <p data-en="“There is no single method that works for every stage — every stage has its own plan.”">«مفيش طريقة واحدة تنفع كل المراحل — كل مرحلة ليها خطتها.»</p>
-        <footer><b data-en="Coach Abdalla">كوتش عبدالله</b><span data-en="Head coach — Next Phase">المدرب المسؤول — نيكست فيز</span></footer>
-      </blockquote>
-    </div>
-    <div class="about-side">
-      <!-- hidden until Adel sends a photo of the coach -->
-      <div class="coach-ph" id="coach-ph" hidden>
-        <span data-en="[Coach photo]">[صورة الكوتش]</span>
-      </div>
-      <ul class="stats big">
-        <li><b class="cnt" data-count="100" data-suffix="%">100%</b><span data-en="Online">أونلاين</span></li>
-        <li class="opt-stat" hidden><b class="cnt" data-count="0" data-key="clients">0</b><span data-en="Clients">متدرب</span></li>
-      </ul>
     </div>
   </div>
 </section>
@@ -465,8 +410,38 @@
 </section>
 
 
+<!-- ===== FEATURES ===== -->
+<section id="features" class="sec alt">
+  <div class="wrap">
+    <h2><span data-en="Everything you need">كل اللي محتاجه</span> <em data-en="to start right">علشان تبدأ صح</em></h2>
+    <p class="sub" data-en="Training, nutrition and habits — one plan built on your stage, not generic advice.">تدريب وتغذية وعادات — بخطة واحدة مبنية على مرحلتك، مش كلام عام.</p>
+    <div class="grid g2">
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></div>
+        <h3 data-en="A plan built for you">خطة تدريب على مقاسك</h3>
+        <p data-en="The training adapts to your level and whatever you actually have — a full gym or just your room.">التمرين بيتظبط على مستواك والأدوات اللي عندك، سواء جيم كامل أو البيت.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3v7a4 4 0 0 0 8 0V3M8 3v18M16 3c2 0 3 2 3 5s-1 5-3 5v8"/></svg></div>
+        <h3 data-en="Nutrition that fits your day">تغذية تناسب يومك</h3>
+        <p data-en="A flexible eating plan built on your body, goal and budget. No one-size diet.">نظام أكل مرن على جسمك وهدفك وميزانيتك. مفيش دايت جاهز للكل.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.9 8.9 0 0 1-4-.9L3 21l1.9-5.2a8.3 8.3 0 0 1-.9-3.9A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></div>
+        <h3 data-en="Follow-up with your coach">متابعة مع الكوتش</h3>
+        <p data-en="Direct contact and steady follow-up, and the plan gets adjusted as you progress.">تواصل مباشر ومتابعة مستمرة، والخطة بتتعدل مع تقدمك.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 6.6a5 5 0 0 0-7.1 0L12 8.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 22.4l8.8-8.7a5 5 0 0 0 0-7.1z"/></svg></div>
+        <h3 data-en="Habits that stay">عادات بتفضل معاك</h3>
+        <p data-en="We build habits that last, not a temporary diet you quit after a month.">بنبني عادات مستمرة، مش دايت مؤقت بتسيبه بعد شهر.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ===== HOW IT WORKS ===== -->
-<section id="how" class="sec alt">
+<section id="how" class="sec">
   <div class="wrap">
     <h2><span data-en="How it">إزاي</span> <em data-en="works">بنشتغل</em></h2>
     <div class="grid g4 steps">
@@ -476,6 +451,22 @@
       <div class="step"><b>04</b><h3 data-en="Get your plan">استلم خطتك</h3><p data-en="Your plan arrives within 24–48 hours and the follow-up starts.">خطتك بتوصلك في 24–48 ساعة والمتابعة بتبدأ.</p></div>
     </div>
 
+  </div>
+</section>
+
+<!-- ===== PAYMENT ===== -->
+<section id="payment" class="sec alt">
+  <div class="wrap">
+    <h2><span data-en="Payment">طرق</span> <em data-en="methods">الدفع</em></h2>
+    <p class="sub" data-en="We accept payment through:">بنقبل الدفع عن طريق:</p>
+    <ul class="pay-icons">
+      <li class="pay-icon">
+        <span class="pi-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10.5h19"/><circle cx="17.4" cy="14.6" r="1.3" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="pi-name" data-en="Vodafone Cash">فودافون كاش</span>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -501,24 +492,8 @@
   </div>
 </section>
 
-<!-- ===== PAYMENT ===== -->
-<section id="payment" class="sec alt">
-  <div class="wrap">
-    <h2><span data-en="Payment">طرق</span> <em data-en="methods">الدفع</em></h2>
-    <p class="sub" data-en="We accept payment through:">بنقبل الدفع عن طريق:</p>
-    <ul class="pay-icons">
-      <li class="pay-icon">
-        <span class="pi-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10.5h19"/><circle cx="17.4" cy="14.6" r="1.3" fill="currentColor" stroke="none"/></svg>
-        </span>
-        <span class="pi-name" data-en="Vodafone Cash">فودافون كاش</span>
-      </li>
-    </ul>
-  </div>
-</section>
-
 <!-- ===== APPLY ===== -->
-<section id="apply" class="sec">
+<section id="apply" class="sec alt">
   <div class="wrap apply-wrap">
     <div>
       <h2><span data-en="Start your">ابدأ</span> <em data-en="change">تغييرك</em></h2>
@@ -651,7 +626,7 @@
 </section>
 
 <!-- ===== FAQ ===== -->
-<section id="faq" class="sec alt">
+<section id="faq" class="sec">
   <div class="wrap narrow">
     <h2><span data-en="Frequently asked">الأسئلة</span> <em data-en="questions">الشائعة</em></h2>
     <details><summary data-en="How does online training work?">التدريب أونلاين بيمشي إزاي؟</summary><p data-en="We define your stage and goal, send you a written training and nutrition plan in detail, and you follow up with the coach on WhatsApp.">بنحدد مرحلتك وهدفك، وبنبعتلك خطة تدريب وتغذية مكتوبة بالتفصيل، وبتتابع مع الكوتش على واتساب.</p></details>
@@ -660,6 +635,31 @@
     <details><summary data-en="Does the plan change over time?">الخطة بتتغير مع الوقت؟</summary><p data-en="Yes. As you progress and your results change, the coach adjusts the plan with you.">أيوه. مع تقدمك ونتايجك الكوتش بيعدّل الخطة معاك.</p></details>
     <details><summary data-en="Is the consultation really free?">الاستشارة فعلًا مجانية؟</summary><p data-en="Yes. No money and no commitment — we look at your stage and tell you where to start.">أيوه، مفيش فلوس ومفيش التزام — بنشوف مرحلتك ونقولك تبدأ إزاي.</p></details>
     <details><summary data-en="How much do the programs cost?">البرامج سعرها كام؟</summary><p data-en="Prices are on the page: from 2,000 EGP for one month up to 16,000 EGP for a year, and each package shows how long it runs. See the packages section above, or message us on WhatsApp if you want help picking one.">الأسعار على الصفحة: من 2,000 جنيه للشهر لحد 16,000 جنيه في السنة، وكل باقة مكتوب جنبها مدتها. شوف قسم البرامج فوق، ولو محتاج تعرف أنهي واحدة تناسبك كلمنا على واتساب.</p></details>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="sec alt">
+  <div class="wrap about">
+    <div>
+      <h2><span data-en="NEXT PHASE">نيكست فيز</span> <em data-en="online training">تدريب أونلاين</em></h2>
+      <p data-en="Next Phase is an online training agency with Coach Abdalla. We help you understand the stage you are in, then build your body with a clear plan and real follow-up.">نيكست فيز وكالة تدريب أونلاين مع كوتش عبدالله: بنساعدك تفهم مرحلتك، وتبني جسمك بخطة واضحة ومتابعة حقيقية.</p>
+      <p data-en="Our goal is not a quick fix you forget — it is a change that stays with you.">هدفنا مش حل سريع وتخلص منه — هدفنا تغيير يفضل معاك.</p>
+      <blockquote>
+        <p data-en="“There is no single method that works for every stage — every stage has its own plan.”">«مفيش طريقة واحدة تنفع كل المراحل — كل مرحلة ليها خطتها.»</p>
+        <footer><b data-en="Coach Abdalla">كوتش عبدالله</b><span data-en="Head coach — Next Phase">المدرب المسؤول — نيكست فيز</span></footer>
+      </blockquote>
+    </div>
+    <div class="about-side">
+      <!-- hidden until Adel sends a photo of the coach -->
+      <div class="coach-ph" id="coach-ph" hidden>
+        <span data-en="[Coach photo]">[صورة الكوتش]</span>
+      </div>
+      <ul class="stats big">
+        <li><b class="cnt" data-count="100" data-suffix="%">100%</b><span data-en="Online">أونلاين</span></li>
+        <li class="opt-stat" hidden><b class="cnt" data-count="0" data-key="clients">0</b><span data-en="Clients">متدرب</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -682,9 +682,9 @@
     <div class="foot-col">
       <h4 data-en="Quick links">روابط سريعة</h4>
       <nav>
-        <a href="#features" data-en="Features">المميزات</a>
         <a href="#results" data-en="Results">النتايج</a>
         <a href="#packages" data-en="Programs">البرامج</a>
+        <a href="#features" data-en="Features">المميزات</a>
         <a href="#calculator" data-en="Calculator">الحاسبة</a>
         <a href="#shop" data-en="Shop">الستور</a>
         <a href="#faq" data-en="FAQ">الأسئلة</a>
