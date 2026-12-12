@@ -304,7 +304,8 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
 .calc-gate h3{margin:0 0 8px;font-size:1.12rem}
 .calc-gate>p{margin:0 0 18px;color:var(--muted);font-size:13.5px;line-height:1.6}
 .calc-gate .calc-fields{text-align:start}
-.calc-wa{margin-top:14px;background:rgba(245,179,1,.14);border:1px solid rgba(245,179,1,.6);color:#fff6e0}
+.calc-wa{margin-top:14px;background:#25d366;border:1px solid #25d366;color:#fff}
+.calc-wa:hover{background:#1ebe5d;border-color:#1ebe5d}
 #calculator.gated .calc-tabs,#calculator.gated .calc-box{display:none}
 #calculator:not(.gated) .calc-gate{display:none}
 
