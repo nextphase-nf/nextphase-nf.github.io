@@ -340,3 +340,7 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
 /* payment section: one WhatsApp button instead of a printed number */
 .pay-cta{margin:26px 0 0;text-align:center}
 .pay-cta .btn{display:inline-flex}
+
+/* whatsapp buttons: keep the logo small next to the label */
+.btn.wa svg{width:18px;height:18px;flex:0 0 auto}
+.pay-cta .btn{max-width:360px;margin:0 auto}
