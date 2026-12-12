@@ -323,3 +323,9 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
 .pay-terms .terms-body{margin-top:8px;max-height:150px;overflow:auto;font-size:12.5px;line-height:1.6;color:#c9c9d0}
 .pay-terms .terms-body p{margin:0 0 8px}
 .pay-terms .check{margin:0;font-size:12.5px}
+
+/* hero buttons stack on a phone so the longer consultation label never wraps badly */
+@media (max-width:560px){
+  .hero .cta-row{flex-direction:column;align-items:stretch;gap:10px}
+  .hero .cta-row .btn{width:100%}
+}
