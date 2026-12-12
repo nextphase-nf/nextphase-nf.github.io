@@ -247,6 +247,12 @@ details p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
   font-size:11px;font-weight:800;letter-spacing:0;color:#141000;background:var(--accent-2)}
 .tier-price-free span{font-size:1.65rem;font-weight:900;color:var(--accent-2)}
 
+/* 14-day trial: the promise sits with the packages and again on every card */
+.trial-strip{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;margin:24px auto 0;max-width:740px;padding:16px 22px;border-radius:14px;background:rgba(245,179,1,.1);border:1px solid rgba(245,179,1,.35)}
+.trial-strip b{font-size:1.02rem;font-weight:900;color:var(--accent-2)}
+.trial-strip span{color:#dcdce2;font-size:14px;line-height:1.6}
+.tier-trial{margin:0 0 2px;color:var(--accent-2);font-size:12px;font-weight:800;line-height:1.4}
+
 .payline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:18px 0 0;color:var(--muted);font-size:14.5px}
 .payline .pl-k{font-size:11px;letter-spacing:.2em;font-weight:900;color:var(--accent-2);border:1px solid rgba(245,179,1,.4);border-radius:6px;padding:4px 9px}
 
